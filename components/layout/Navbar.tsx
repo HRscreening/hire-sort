@@ -389,9 +389,9 @@ const Navbar = () => {
                 transition={{ type: 'spring', stiffness: 320, damping: 14 }}
                 className="inline-flex"
               >
-                <Image src="/logo.png" alt="" width={36} height={36} priority sizes="36px" className="size-9 md:size-7 xl:size-9" />
+                <Image src="/logo.png" alt="" width={36} height={36} priority sizes="36px" />
               </motion.span>
-              <span className="text-[24px] font-bold tracking-[-0.5px] md:text-[19px] xl:text-[24px]">HireSort</span>
+              <span className="text-[24px] font-bold tracking-[-0.5px]">HireSort</span>
             </Link>
           </motion.div>
 
@@ -403,7 +403,7 @@ const Navbar = () => {
               show: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } },
             }}
             style={{ columnGap: '1.75rem' }}
-            className="hidden items-center justify-center justify-self-center md:flex"
+            className="hidden items-center justify-center justify-self-center xl:flex"
           >
             {navLinks.map((item) => {
               const active = isActiveTop(item, pathname);
@@ -581,7 +581,7 @@ const Navbar = () => {
             })}
           </motion.div>
 
-          <div className="w-fit flex items-center gap-10 justify-self-end">
+          <div className="col-start-3 flex w-fit items-center gap-4 justify-self-end">
             <motion.div
               initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
@@ -610,7 +610,7 @@ const Navbar = () => {
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-charcoal transition-colors hover:bg-charcoal/5 md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-charcoal transition-colors hover:bg-charcoal/5 xl:hidden"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="3" y1="6" x2="21" y2="6" />
@@ -631,7 +631,7 @@ const Navbar = () => {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
                 onClick={() => setOpen(false)}
-                className="fixed inset-0 z-40 bg-charcoal/40 backdrop-blur-sm md:hidden"
+                className="fixed inset-0 z-40 bg-charcoal/40 backdrop-blur-sm xl:hidden"
               />
               <motion.aside
                 key="drawer"
@@ -643,7 +643,7 @@ const Navbar = () => {
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
                 transition={{ duration: 0.35, ease }}
-                className="fixed right-0 top-0 z-50 flex h-dvh w-[78%] max-w-sm flex-col bg-ivory shadow-2xl md:hidden"
+                className="fixed right-0 top-0 z-50 flex h-dvh w-[78%] max-w-sm flex-col bg-ivory shadow-2xl xl:hidden"
               >
                 <div className="flex h-17 items-center justify-between border-b border-line-soft px-5">
                   <span className="text-[16px] font-bold tracking-[-0.3px] text-charcoal">Menu</span>
