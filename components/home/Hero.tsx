@@ -49,7 +49,7 @@ const Hero = () => {
       initial="hidden"
       animate="show"
       variants={containerVariants}
-      className="relative mx-auto max-w-350 overflow-visible px-6 pt-20 pb-15 text-center"
+      className="relative mx-auto max-w-350 overflow-visible px-6 pt-10 pb-15 text-center"
     >
       {/* Grid background with radial fade */}
       <motion.div
@@ -239,8 +239,10 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* Badge */}
-      
+      <div className="relative z-3 mx-auto mb-7 inline-flex items-center gap-1 rounded-xl border border-line bg-white py-1.5 pl-4 pr-2 shadow-md min-[380px]:pl-5">
+        <span className="whitespace-nowrap text-[13px] font-semibold text-charcoal min-[380px]:text-[15px]">Proud member of</span>
+        <InceptionBadge size="hero" className="leading-none" />
+      </div>
 
       <h1 className="relative z-3 mx-auto mb-5 max-w-180 text-[clamp(36px,5.5vw,58px)] font-extrabold leading-[1.12] tracking-[-1.5px] text-charcoal">
         Hire faster with <span className="text-accent">agentic hiring workflows</span>
@@ -270,12 +272,7 @@ const Hero = () => {
         </Link>
       </div>
 
-      <div className="relative z-3 mt-8 flex items-center justify-center gap-2">
-        <span className="text-[14px] font-medium text-charcoal-md">Proud member of</span>
-        <InceptionBadge size="hero" />
-      </div>
-
-      <div className="relative z-3 mx-auto mt-8 w-full max-w-4xl overflow-hidden rounded-xl border border-line-soft bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+      <div className="relative z-3 mx-auto mt-14 w-full max-w-4xl overflow-hidden rounded-xl border border-line-soft bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
         <video
           ref={videoRef}
           src="/hiresort-launch.mp4"

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
 import {Phone, Mail} from 'lucide-react';
 import { AnalyticsEvent, useAnalytics } from '@/analytics';
-import InceptionBadge from '@/components/layout/InceptionBadge';
+import InceptionStrip from '@/components/layout/InceptionStrip';
 import { NVIDIA_LEGAL_LINE } from '@/lib/nvidiaInception';
 
 
@@ -75,6 +75,8 @@ const Footer = () => {
       variants={grid}
       className="mx-auto max-w-300 border-t border-line px-6 pt-12 pb-16"
     >
+      <InceptionStrip />
+
       <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-[1.6fr_repeat(5,1fr)]">
         <motion.div variants={col}>
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="mb-1">
@@ -88,22 +90,17 @@ const Footer = () => {
                 transition={{ type: 'spring', stiffness: 320, damping: 14 }}
                 className="inline-flex"
               >
-                <Image src="/logo.png" alt="" width={36} height={36} sizes="36px" />
+                <Image src="/logo.png" alt="" width={44} height={44} sizes="44px" />
               </motion.span>
-              <span className="text-[23px] font-bold tracking-[-0.4px]">HireSort</span>
+              <span className="text-[29px] font-bold tracking-[-0.6px]">HireSort</span>
             </Link>
           </motion.div>
           <p className="mt-3 max-w-65 text-[13.5px] leading-[1.6] text-charcoal-lt">
             AI-powered resume screening that explains its reasoning. Built for hiring teams who value transparency.
           </p>
 
-          <div className="mt-5">
-            <p className="text-[13px] font-medium text-charcoal-md">Proud member of</p>
-            {/* Offsets cancel the artwork's clear space so its edge aligns with the text. */}
-            <InceptionBadge size="footer" className="-ml-[7px]" />
-          </div>
 
-          <div className="mt-4 justify-start items-start gap-4 text-[14px]">
+          <div className="mt-6 justify-start items-start gap-4 text-[14px]">
             <a 
             href="mailto:support@hiresort.ai">
             <span className='flex items-center gap-2'><Mail size={14} /> support@hiresort.ai</span>

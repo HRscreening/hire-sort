@@ -11,8 +11,8 @@ import {
 const SIZES = {
   // Visible 108x40: stays within the 112px navbar logo.
   hero: { width: 120, height: 52, className: 'h-13 w-auto' },
-  // Visible 117x43: stays within the footer logo.
-  footer: { width: 130, height: 56, className: 'h-14 w-auto' },
+  // Visible 159x59: stays within the 167px footer logo.
+  footer: { width: 178, height: 77, className: 'h-auto w-44.5' },
 } as const;
 
 type InceptionBadgeProps = {
