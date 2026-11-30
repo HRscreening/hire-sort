@@ -240,7 +240,7 @@ const Hero = () => {
       </motion.div>
 
       <div className="relative z-3 mx-auto mb-7 inline-flex items-center gap-1 rounded-xl border border-line bg-white py-1.5 pl-4 pr-2 shadow-md min-[380px]:pl-5">
-        <span className="whitespace-nowrap text-[13px] font-semibold text-charcoal min-[380px]:text-[15px]">Proud member of</span>
+        <span className="whitespace-nowrap text-[16px] font-semibold text-charcoal">Member of</span>
         <InceptionBadge size="hero" className="leading-none" />
       </div>
 

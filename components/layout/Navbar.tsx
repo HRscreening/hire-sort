@@ -389,9 +389,9 @@ const Navbar = () => {
                 transition={{ type: 'spring', stiffness: 320, damping: 14 }}
                 className="inline-flex"
               >
-                <Image src="/logo.png" alt="" width={28} height={28} priority sizes="28px" />
+                <Image src="/logo.png" alt="" width={36} height={36} priority sizes="36px" className="size-9 md:size-7 xl:size-9" />
               </motion.span>
-              <span className="text-[19px] font-bold tracking-[-0.4px]">HireSort</span>
+              <span className="text-[24px] font-bold tracking-[-0.5px] md:text-[19px] xl:text-[24px]">HireSort</span>
             </Link>
           </motion.div>
 

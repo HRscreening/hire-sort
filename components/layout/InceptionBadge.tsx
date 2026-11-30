@@ -9,8 +9,9 @@ import {
 /** Image box per placement. The artwork has built-in clear space, so the
  *  visible badge is ~90% of the width and ~76% of the height. */
 const SIZES = {
-  // Visible 108x40: stays within the 112px navbar logo.
-  hero: { width: 120, height: 52, className: 'h-13 w-auto' },
+  // Visible 135x50 (108x40 on tablets, where the navbar logo is smaller):
+  // stays within the navbar logo.
+  hero: { width: 150, height: 65, className: 'h-auto w-37.5 md:w-30 xl:w-37.5' },
   // Visible 159x59: stays within the 167px footer logo.
   footer: { width: 178, height: 77, className: 'h-auto w-44.5' },
 } as const;
