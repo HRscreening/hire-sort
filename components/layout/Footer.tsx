@@ -88,26 +88,27 @@ const Footer = () => {
                 transition={{ type: 'spring', stiffness: 320, damping: 14 }}
                 className="inline-flex"
               >
-                <Image src="/logo.png" alt="" width={28} height={28} sizes="28px" />
+                <Image src="/logo.png" alt="" width={36} height={36} sizes="36px" />
               </motion.span>
-              <span className="text-[19px] font-bold tracking-[-0.4px]">HireSort</span>
+              <span className="text-[23px] font-bold tracking-[-0.4px]">HireSort</span>
             </Link>
           </motion.div>
           <p className="mt-3 max-w-65 text-[13.5px] leading-[1.6] text-charcoal-lt">
             AI-powered resume screening that explains its reasoning. Built for hiring teams who value transparency.
           </p>
 
-          <div className="mt-6 justify-start items-start gap-4 text-[14px]">
+          <div className="mt-5">
+            <p className="text-[13px] font-medium text-charcoal-md">Proud member of</p>
+            {/* Offsets cancel the artwork's clear space so its edge aligns with the text. */}
+            <InceptionBadge size="footer" className="-ml-[7px]" />
+          </div>
+
+          <div className="mt-4 justify-start items-start gap-4 text-[14px]">
             <a 
             href="mailto:support@hiresort.ai">
             <span className='flex items-center gap-2'><Mail size={14} /> support@hiresort.ai</span>
             </a>
             <span className='flex items-center gap-2'><Phone size={14}/> +91 9870345396 </span>
-          </div>
-
-          <div className="mt-6">
-            <p className="mb-1 text-[12px] text-charcoal-lt">Member of</p>
-            <InceptionBadge />
           </div>
         
 

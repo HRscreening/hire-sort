@@ -6,7 +6,7 @@ import { Check, ArrowRight, Briefcase, GraduationCap, MapPin, PlayCircle, Volume
 import { motion, type Variants } from 'framer-motion';
 import { trackCTAClick } from '@/lib/google_analytics_tracker';
 import Image from 'next/image';
-import { INCEPTION_STATEMENT, INCEPTION_URL } from '@/lib/nvidiaInception';
+import InceptionBadge from '@/components/layout/InceptionBadge';
 
 const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'http://localhost:3000';
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -270,18 +270,12 @@ const Hero = () => {
         </Link>
       </div>
 
-      <p className="relative z-3 mt-6 text-[14px] text-charcoal-lt">
-        <a
-          href={INCEPTION_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-inherit underline-offset-4 hover:text-charcoal hover:underline"
-        >
-          {INCEPTION_STATEMENT}
-        </a>
-      </p>
+      <div className="relative z-3 mt-8 flex items-center justify-center gap-2">
+        <span className="text-[14px] font-medium text-charcoal-md">Proud member of</span>
+        <InceptionBadge size="hero" />
+      </div>
 
-      <div className="relative z-3 mx-auto mt-14 w-full max-w-4xl overflow-hidden rounded-xl border border-line-soft bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+      <div className="relative z-3 mx-auto mt-8 w-full max-w-4xl overflow-hidden rounded-xl border border-line-soft bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
         <video
           ref={videoRef}
           src="/hiresort-launch.mp4"
