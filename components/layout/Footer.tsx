@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
 import {Phone, Mail} from 'lucide-react';
 import { AnalyticsEvent, useAnalytics } from '@/analytics';
+import InceptionBadge from '@/components/layout/InceptionBadge';
+import { NVIDIA_LEGAL_LINE } from '@/lib/nvidiaInception';
 
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -102,6 +104,11 @@ const Footer = () => {
             </a>
             <span className='flex items-center gap-2'><Phone size={14}/> +91 9870345396 </span>
           </div>
+
+          <div className="mt-6">
+            <p className="mb-1 text-[12px] text-charcoal-lt">Member of</p>
+            <InceptionBadge />
+          </div>
         
 
         </motion.div>
@@ -159,6 +166,10 @@ const Footer = () => {
         <span>© 2026 HireSort. All rights reserved.</span>
         <span>Made with care for hiring teams everywhere.</span>
       </motion.div>
+
+      <p className="mt-4 text-center text-[11px] leading-[1.6] text-charcoal-lt sm:text-left">
+        {NVIDIA_LEGAL_LINE}
+      </p>
     </motion.footer>
   );
 };
