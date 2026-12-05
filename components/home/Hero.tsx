@@ -6,6 +6,7 @@ import { Check, ArrowRight, Briefcase, GraduationCap, MapPin, PlayCircle, Volume
 import { motion, type Variants } from 'framer-motion';
 import { trackCTAClick } from '@/lib/google_analytics_tracker';
 import Image from 'next/image';
+import InceptionBadge from '@/components/layout/InceptionBadge';
 
 const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'http://localhost:3000';
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -48,7 +49,7 @@ const Hero = () => {
       initial="hidden"
       animate="show"
       variants={containerVariants}
-      className="relative mx-auto max-w-350 overflow-visible px-6 pt-20 pb-15 text-center"
+      className="relative mx-auto max-w-350 overflow-visible px-6 pt-10 pb-15 text-center"
     >
       {/* Grid background with radial fade */}
       <motion.div
@@ -238,8 +239,10 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* Badge */}
-      
+      <div className="relative z-3 mx-auto mb-7 inline-flex items-center gap-1 rounded-xl border border-line bg-white py-1.5 pl-4 pr-2 shadow-md min-[380px]:pl-5">
+        <span className="whitespace-nowrap text-[16px] font-semibold text-charcoal">Member of</span>
+        <InceptionBadge size="hero" className="leading-none" />
+      </div>
 
       <h1 className="relative z-3 mx-auto mb-5 max-w-180 text-[clamp(36px,5.5vw,58px)] font-extrabold leading-[1.12] tracking-[-1.5px] text-charcoal">
         Hire faster with <span className="text-accent">agentic hiring workflows</span>

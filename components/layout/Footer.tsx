@@ -2,9 +2,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, type Variants } from 'framer-motion';
 import {Phone, Mail} from 'lucide-react';
 import { AnalyticsEvent, useAnalytics } from '@/analytics';
+import { NVIDIA_LEGAL_LINE } from '@/lib/nvidiaInception';
 
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -64,6 +66,8 @@ const columns: FooterColumn[] = [
 
 const Footer = () => {
   const analytics = useAnalytics();
+  // NVIDIA's legal line is required on pages that show its badge: the homepage.
+  const showNvidiaLegalLine = usePathname() === '/';
 
   return (
     <motion.footer
@@ -159,6 +163,12 @@ const Footer = () => {
         <span>© 2026 HireSort. All rights reserved.</span>
         <span>Made with care for hiring teams everywhere.</span>
       </motion.div>
+
+      {showNvidiaLegalLine && (
+        <p className="mt-4 text-center text-[11px] leading-[1.6] text-charcoal-lt sm:text-left">
+          {NVIDIA_LEGAL_LINE}
+        </p>
+      )}
     </motion.footer>
   );
 };
