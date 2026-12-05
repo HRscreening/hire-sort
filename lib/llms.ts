@@ -77,8 +77,8 @@ const staticOptional: Entry[] = [
   {
     url: `${SITE_URL}/about`,
     title: 'About HireSort',
-    oneLine: 'About the HireSort product and DeskZero Pvt Ltd, the company that builds it.',
-    longSummary: 'HireSort is built by DeskZero Pvt Ltd. The product is focused on the resume screening bottleneck for recruiters, hiring managers, founders, and high-volume hiring teams.',
+    oneLine: 'About the HireSort product and Alignment AI Labs Pvt Ltd, the company that builds it.',
+    longSummary: 'HireSort is built by Alignment AI Labs Pvt Ltd. The product is focused on the resume screening bottleneck for recruiters, hiring managers, founders, and high-volume hiring teams.',
   },
   {
     url: `${SITE_URL}/contact`,
@@ -124,7 +124,7 @@ function gatherEntries() {
     oneLine:
       'AI resume screening software that ranks candidates in seconds with explainable scores. Upload resumes in bulk, configure scoring rubrics, and shortlist faster.',
     longSummary:
-      'HireSort is AI resume screening software for recruiters, hiring managers, founders, and high-volume hiring teams. It converts a job description into a scoring rubric, evaluates each resume against the rubric, and returns a ranked candidate shortlist with strengths, gaps, and evidence so recruiters can review and decide faster. Built by DeskZero Pvt Ltd.',
+      'HireSort is AI resume screening software for recruiters, hiring managers, founders, and high-volume hiring teams. It converts a job description into a scoring rubric, evaluates each resume against the rubric, and returns a ranked candidate shortlist with strengths, gaps, and evidence so recruiters can review and decide faster. Built by Alignment AI Labs Pvt Ltd.',
   };
 
   const products = getAllProductPages().map((p) => fromGeneric(p, '/product'));
@@ -180,7 +180,7 @@ export async function buildLlmsTxt(): Promise<string> {
     '',
     '> AI resume screening software that ranks candidates in seconds with explainable scores, customizable rubrics, and bulk resume processing for recruiters, hiring managers, founders, and high-volume hiring teams.',
     '',
-    "HireSort is built by DeskZero Pvt Ltd. The product converts a job description into a scoring rubric, evaluates each resume against that rubric, and returns a ranked candidate shortlist with strengths, gaps, and evidence — so recruiters and hiring managers can review and decide faster. HireSort is positioned as a focused AI resume screening tool rather than a full enterprise HR suite; it complements ATS workflows and is used by individual recruiters, growing teams, founder-led hiring, and recruitment agencies.",
+    "HireSort is built by Alignment AI Labs Pvt Ltd. The product converts a job description into a scoring rubric, evaluates each resume against that rubric, and returns a ranked candidate shortlist with strengths, gaps, and evidence — so recruiters and hiring managers can review and decide faster. HireSort is positioned as a focused AI resume screening tool rather than a full enterprise HR suite; it complements ATS workflows and is used by individual recruiters, growing teams, founder-led hiring, and recruitment agencies.",
     '',
     sectionLine(e.home),
   ].join('\n');

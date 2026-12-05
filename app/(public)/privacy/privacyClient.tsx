@@ -34,7 +34,7 @@ const PrivacyClient = () => {
         sections={sections as LegalSection[]}
         intro={
           <>
-            This Privacy Policy explains how <strong className="font-semibold text-charcoal">DeskZero Pvt Ltd</strong>, doing business as{' '}
+            This Privacy Policy explains how <strong className="font-semibold text-charcoal">Alignment AI Labs Pvt Ltd</strong>, doing business as{' '}
             <strong className="font-semibold text-charcoal">HireSort</strong> (&ldquo;HireSort,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;), collects, uses, stores, shares, and protects personal
             data when you use our website, platform, and related services, including our
             AI-powered resume screening, ranking, contextual search, and resume management tools

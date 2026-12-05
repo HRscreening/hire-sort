@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://resume-saas-uat.up.railway.app";
+function getApiBase(useUat: boolean) {
+  return useUat
+    ? process.env.NEXT_PUBLIC_UAT_API_URL
+    : process.env.NEXT_PUBLIC_API_URL;
+}
 
 export async function POST(
   req: Request,
@@ -9,8 +13,17 @@ export async function POST(
   try {
     const { jobId } = await params;
     const formData = await req.formData();
+    const useUat = new URL(req.url).searchParams.get("uat") === "true";
+    const apiBase = getApiBase(useUat);
 
-    const targetUrl = `${API_BASE}/api/v1/screenings/${jobId}/upload-resume`;
+    if (!apiBase) {
+      return NextResponse.json(
+        { detail: `${useUat ? "NEXT_PUBLIC_UAT_API_URL" : "NEXT_PUBLIC_API_URL"} is not configured.` },
+        { status: 500 }
+      );
+    }
+
+    const targetUrl = `${apiBase}/api/v1/screenings/${jobId}/upload-resume`;
 
     const backendRes = await fetch(targetUrl, {
       method: "POST",

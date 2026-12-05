@@ -11,9 +11,6 @@ type Status =
   | { kind: "success"; message: string }
   | { kind: "error"; message: string };
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL;
-
-
 export function ApplyFormTrigger({
   className,
   children = "Apply Now",
@@ -30,9 +27,13 @@ export function ApplyFormTrigger({
 
 export default function ApplyForm({
   jobId,
+  trackingId,
+  useUat,
   children,
 }: {
   jobId: string;
+  trackingId?: string;
+  useUat: boolean;
   children: ReactNode;
 }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -55,11 +56,16 @@ export default function ApplyForm({
 
     formData.set("resume_file", selectedFile);
     formData.set("job_id", jobId);
+    formData.set("screen", trackingId !== undefined ? "true" : "false");
+    if (trackingId !== undefined) {
+      formData.set("t_id", trackingId);
+    }
 
     setStatus({ kind: "submitting" });
 
     try {
-      const res = await fetch(`/api/screenings/${jobId}/upload-resume`, {
+      const uploadUrl = `/api/screenings/${jobId}/upload-resume${useUat ? "?uat=true" : ""}`;
+      const res = await fetch(uploadUrl, {
         method: "POST",
         body: formData,
       });
@@ -76,7 +82,10 @@ export default function ApplyForm({
           msg = json.detail;
           code = json.detail;
         } else if (Array.isArray(json.detail)) {
-          msg = json.detail.map((d: any) => d.msg || d.message).filter(Boolean).join(", ");
+          msg = json.detail
+            .map((detail: { msg?: string; message?: string }) => detail.msg || detail.message)
+            .filter(Boolean)
+            .join(", ");
         } else if (typeof json.detail === "object" && json.detail !== null) {
           code = json.detail.code || json.detail.error_code || json.detail.error || "";
           msg = json.detail.message || json.detail.msg || json.detail.detail || "";

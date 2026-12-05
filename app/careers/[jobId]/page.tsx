@@ -10,17 +10,35 @@ import ApplyForm, { ApplyFormTrigger } from "./ApplyForm";
 import type { ScreeningDetailsPublicResponseDTO } from "./types";
 
 type Params = Promise<{ jobId: string }>;
+type SearchParams = Promise<{
+  tid?: string | string[];
+  uat?: string | string[];
+}>;
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL
+function getFirstSearchParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function getApiBase(useUat: boolean) {
+  return useUat
+    ? process.env.NEXT_PUBLIC_UAT_API_URL
+    : process.env.NEXT_PUBLIC_API_URL;
+}
 
 
 // Helper to fetch job details
-const fetchJobDetails = cache(async (jobId: string): Promise<{ data: ScreeningDetailsPublicResponseDTO | null; status: number }> => {
+const fetchJobDetails = cache(async (jobId: string, useUat: boolean): Promise<{ data: ScreeningDetailsPublicResponseDTO | null; status: number }> => {
   try {
-    const url = `${API_BASE}/api/v1/screenings/${jobId}/get-job-details-public`
+    const apiBase = getApiBase(useUat);
+    if (!apiBase) {
+      console.error(`${useUat ? "NEXT_PUBLIC_UAT_API_URL" : "NEXT_PUBLIC_API_URL"} is not configured.`);
+      return { data: null, status: 500 };
+    }
+
+    const url = `${apiBase}/api/v1/screenings/${jobId}/get-job-details-public`
     const res = await fetch(url, {
       cache: "no-store",
     });
@@ -42,11 +60,15 @@ const fetchJobDetails = cache(async (jobId: string): Promise<{ data: ScreeningDe
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Params;
+  searchParams: SearchParams;
 }): Promise<Metadata> {
   const { jobId } = await params;
-  const { data: job } = await fetchJobDetails(jobId);
+  const query = await searchParams;
+  const useUat = getFirstSearchParam(query.uat) === "true";
+  const { data: job } = await fetchJobDetails(jobId, useUat);
 
   if (!job) {
     return { title: "Job Not Found - HireSort", robots: { index: false, follow: false } };
@@ -179,9 +201,18 @@ function JobTopBar({ job }: { job: ScreeningDetailsPublicResponseDTO }) {
   );
 }
 
-export default async function JobPage({ params }: { params: Params }) {
+export default async function JobPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
   const { jobId } = await params;
-  const { data: job, status } = await fetchJobDetails(jobId);
+  const query = await searchParams;
+  const trackingId = getFirstSearchParam(query.tid);
+  const useUat = getFirstSearchParam(query.uat) === "true";
+  const { data: job, status } = await fetchJobDetails(jobId, useUat);
 
   // If not found or client error
   if (status === 400 || status === 404) {
@@ -232,7 +263,7 @@ export default async function JobPage({ params }: { params: Params }) {
         }}
       />
 
-      <ApplyForm jobId={jobId}>
+      <ApplyForm jobId={jobId} trackingId={trackingId} useUat={useUat}>
         <JobTopBar job={job} />
         <main id="main" className="min-h-screen bg-ivory pb-16">
         

@@ -338,7 +338,7 @@ export const sections: Section[] = [
     blocks: [
       {
         type: "p",
-        text: "If you have questions about these Terms, please contact us at DeskZero Pvt Ltd — support@hiresort.ai — www.hiresort.ai.",
+        text: "If you have questions about these Terms, please contact us at Alignment AI Labs Pvt Ltd — support@hiresort.ai — www.hiresort.ai.",
       },
     ],
   },

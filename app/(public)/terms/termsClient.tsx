@@ -42,7 +42,7 @@ const TermsClient = () => {
         sections={sections as LegalSection[]}
         intro={
           <>
-            Welcome to <strong className="font-semibold text-charcoal">DeskZero Pvt Ltd</strong> (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). These Terms of Service (&ldquo;Terms&rdquo;) govern your access to
+            Welcome to <strong className="font-semibold text-charcoal">Alignment AI Labs Pvt Ltd</strong> (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). These Terms of Service (&ldquo;Terms&rdquo;) govern your access to
             and use of our website, software, products, and services (collectively, the
             &ldquo;Services&rdquo;). By accessing or using the Services, you agree to be bound by these
             Terms. If you do not agree to these Terms, do not use the Services.
