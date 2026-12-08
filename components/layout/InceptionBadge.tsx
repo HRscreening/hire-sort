@@ -10,7 +10,8 @@ import {
  *  visible badge is ~90% of the width and ~76% of the height. */
 const SIZES = {
   // Visible 135x50: stays within the 139px navbar logo.
-  hero: { width: 150, height: 65, className: 'h-auto w-37.5' },
+  // Visible ~100x37: within the 139px navbar logo.
+  strip: { width: 111, height: 48, className: 'h-auto w-[111px]' },
 } as const;
 
 type InceptionBadgeProps = {

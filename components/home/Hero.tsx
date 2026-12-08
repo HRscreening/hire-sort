@@ -6,7 +6,7 @@ import { Check, ArrowRight, Briefcase, GraduationCap, MapPin, PlayCircle, Volume
 import { motion, type Variants } from 'framer-motion';
 import { trackCTAClick } from '@/lib/google_analytics_tracker';
 import Image from 'next/image';
-import InceptionBadge from '@/components/layout/InceptionBadge';
+import BackedBy from '@/components/layout/BackedBy';
 
 const main_app_url = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'http://localhost:3000';
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -239,11 +239,6 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      <div className="relative z-3 mx-auto mb-7 inline-flex items-center gap-1 rounded-xl border border-line bg-white py-1.5 pl-4 pr-2 shadow-md min-[380px]:pl-5">
-        <span className="whitespace-nowrap text-[16px] font-semibold text-charcoal">Member of</span>
-        <InceptionBadge size="hero" className="leading-none" />
-      </div>
-
       <h1 className="relative z-3 mx-auto mb-5 max-w-180 text-[clamp(36px,5.5vw,58px)] font-extrabold leading-[1.12] tracking-[-1.5px] text-charcoal">
         Hire faster with <span className="text-accent">agentic hiring workflows</span>
       </h1>
@@ -272,7 +267,11 @@ const Hero = () => {
         </Link>
       </div>
 
-      <div className="relative z-3 mx-auto mt-14 w-full max-w-4xl overflow-hidden rounded-xl border border-line-soft bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+      <BackedBy
+        className="relative z-3 mx-auto mt-10 w-fit border-y border-line-soft px-6 py-4"
+      />
+
+      <div className="relative z-3 mx-auto mt-10 w-full max-w-4xl overflow-hidden rounded-xl border border-line-soft bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
         <video
           ref={videoRef}
           src="/hiresort-launch.mp4"
