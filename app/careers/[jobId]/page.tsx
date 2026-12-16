@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { SITE_URL, jsonLdString } from "@/lib/seo";
 import Carousel from "./Carousel";
 import Footer from "@/components/layout/Footer";
-import ApplyForm, { ApplyFormTrigger } from "./ApplyForm";
+import ApplyForm, { ApplyFormTrigger, DesktopApplyForm } from "./ApplyForm";
 import type { ScreeningDetailsPublicResponseDTO } from "./types";
 
 type Params = Promise<{ jobId: string }>;
@@ -365,55 +365,54 @@ export default async function JobPage({
               />
             </div>
 
-            {/* Right sidebar info */}
-            <div className="lg:col-span-1 self-start space-y-6 lg:sticky lg:top-20">
-
-              {/* About HireSort Card */}
-              <div className="rounded-2xl border border-line-soft bg-ivory-light p-6 shadow-card">
-                <div className="flex items-center gap-3 mb-3 border-b border-line-soft pb-3">
-                  <Image
-                    src="/logo.png"
-                    alt="HireSort Logo"
-                    width={32}
-                    height={32}
-                    className="h-8 w-auto object-contain shrink-0"
-                  />
-                  <h3 className="text-base font-bold text-charcoal tracking-tight">
-                    About HireSort
-                  </h3>
-                </div>
-
-                <div className="text-xs md:text-sm text-charcoal-md leading-relaxed space-y-3">
-                  <p>
-                    <strong className="font-bold text-charcoal">HireSort</strong> is a <strong className="font-bold text-charcoal">modern recruitment agency</strong> that helps companies find, evaluate, and hire the right candidates faster.
-                  </p>
-                  <p>
-                    Our recruiters manage the hiring workflow end to end: understanding the role, sourcing candidates, screening applications, and building structured shortlists for hiring teams.
-                  </p>
-                  <p>
-                    Behind the scenes, we use <strong className="font-bold text-charcoal">AI-powered workflows</strong> to move faster, evaluate more consistently, and help recruiters focus on candidate quality instead of repetitive manual work.
-                  </p>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-2.5 pt-4 mt-4 border-t border-line-soft">
-                  <a
-                    href="/contact"
-                    className="flex-1 inline-flex h-9 items-center justify-center rounded-xl bg-charcoal px-4 text-xs font-semibold text-ivory no-underline transition-all hover:bg-accent hover:scale-[1.02] active:scale-[0.98] duration-200"
-                  >
-                    Book a Demo
-                  </a>
-                  <a
-                    href="/free-tools"
-                    className="flex-1 inline-flex h-9 items-center justify-center rounded-xl border border-line-soft bg-ivory px-4 text-xs font-semibold text-charcoal no-underline transition-all hover:border-accent hover:text-accent hover:scale-[1.02] active:scale-[0.98] duration-200"
-                  >
-                    Contact Us
-                  </a>
-                </div>
-              </div>
-
+            {/* Desktop application form */}
+            <div className="hidden lg:col-span-1 lg:sticky lg:top-20 lg:block lg:self-start">
+              <DesktopApplyForm jobId={jobId} trackingId={trackingId} useUat={useUat} />
             </div>
 
+          </div>
+
+          {/* Kept separate from the employer's job description to avoid attribution confusion. */}
+          <div className="mt-8 rounded-2xl border border-line-soft bg-ivory-light p-6 shadow-card md:p-8">
+            <div className="mb-5 flex items-center gap-3 border-b border-line-soft pb-4">
+              <Image
+                src="/logo.png"
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-auto shrink-0 object-contain"
+              />
+              <h2 className="text-lg font-bold tracking-tight text-charcoal">
+                About HireSort
+              </h2>
+            </div>
+
+            <div className="grid gap-4 text-sm leading-relaxed text-charcoal-md md:grid-cols-3 md:gap-8">
+              <p>
+                <strong className="font-bold text-charcoal">HireSort</strong> is a <strong className="font-bold text-charcoal">modern recruitment agency</strong> that helps companies find, evaluate, and hire the right candidates faster.
+              </p>
+              <p>
+                Our recruiters manage the hiring workflow end to end: understanding the role, sourcing candidates, screening applications, and building structured shortlists for hiring teams.
+              </p>
+              <p>
+                Behind the scenes, we use <strong className="font-bold text-charcoal">AI-powered workflows</strong> to move faster, evaluate more consistently, and help recruiters focus on candidate quality instead of repetitive manual work.
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-2.5 border-t border-line-soft pt-5 sm:flex-row">
+              <a
+                href="/contact"
+                className="inline-flex h-10 items-center justify-center rounded-xl bg-charcoal px-6 text-sm font-semibold text-ivory no-underline transition-all duration-200 hover:scale-[1.02] hover:bg-accent active:scale-[0.98]"
+              >
+                Book a Demo
+              </a>
+              <a
+                href="/free-tools"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-line-soft bg-ivory px-6 text-sm font-semibold text-charcoal no-underline transition-all duration-200 hover:scale-[1.02] hover:border-accent hover:text-accent active:scale-[0.98]"
+              >
+                Contact Us
+              </a>
+            </div>
           </div>
         </section>
         </main>

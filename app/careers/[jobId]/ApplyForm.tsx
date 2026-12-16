@@ -19,22 +19,29 @@ export function ApplyFormTrigger({
   children?: ReactNode;
 }) {
   return (
-    <DialogTrigger>
-      <span className={className}>{children}</span>
-    </DialogTrigger>
+    <>
+      <DialogTrigger className="lg:hidden">
+        <span className={className}>{children}</span>
+      </DialogTrigger>
+      <span className="hidden lg:contents">
+        <a href="#application-form" className={className}>
+          {children}
+        </a>
+      </span>
+    </>
   );
 }
 
-export default function ApplyForm({
+function ApplicationFormBody({
   jobId,
   trackingId,
   useUat,
-  children,
+  idPrefix,
 }: {
   jobId: string;
   trackingId?: string;
   useUat: boolean;
-  children: ReactNode;
+  idPrefix: string;
 }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -183,16 +190,13 @@ export default function ApplyForm({
     "mt-1 block w-full rounded-xl border border-line-soft bg-ivory/30 px-3 py-2 text-sm text-charcoal shadow-soft focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-all duration-200 placeholder:text-charcoal-xlt/70";
 
   return (
-    <Dialog>
-      {children}
-      <DialogContent className="max-w-lg min-w-0 bg-ivory-light border-0 shadow-2xl rounded-2xl p-6 md:p-8 outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 [&_*:focus]:outline-none">
       <form onSubmit={handleSubmit} className="w-full min-w-0 space-y-4">
         <div>
-          <label htmlFor="name" className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+          <label htmlFor={`${idPrefix}-name`} className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
             Full name<span className="text-accent"> *</span>
           </label>
           <input
-            id="name"
+            id={`${idPrefix}-name`}
             name="name"
             type="text"
             required
@@ -203,11 +207,11 @@ export default function ApplyForm({
         </div>
 
         <div>
-          <label htmlFor="email" className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+          <label htmlFor={`${idPrefix}-email`} className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
             Email address<span className="text-accent"> *</span>
           </label>
           <input
-            id="email"
+            id={`${idPrefix}-email`}
             name="email"
             type="email"
             required
@@ -218,11 +222,11 @@ export default function ApplyForm({
         </div>
 
         <div>
-          <label htmlFor="phone" className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+          <label htmlFor={`${idPrefix}-phone`} className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">
             Phone number<span className="text-accent"> *</span>
           </label>
           <input
-            id="phone"
+            id={`${idPrefix}-phone`}
             name="phone"
             type="tel"
             required
@@ -255,7 +259,7 @@ export default function ApplyForm({
               ref={fileInputRef}
               type="file"
               name="resume"
-              id="resume-upload"
+              id={`${idPrefix}-resume-upload`}
               accept=".pdf,.doc,.docx"
               onChange={handleFileChange}
               className="hidden"
@@ -342,6 +346,57 @@ export default function ApplyForm({
           </div>
         )}
       </form>
+  );
+}
+
+export function DesktopApplyForm({
+  jobId,
+  trackingId,
+  useUat,
+}: {
+  jobId: string;
+  trackingId?: string;
+  useUat: boolean;
+}) {
+  return (
+    <div
+      id="application-form"
+      className="hidden scroll-mt-24 rounded-2xl border border-line-soft bg-ivory-light p-6 shadow-card lg:block"
+    >
+      <h2 className="mb-5 border-b border-line-soft pb-3 text-lg font-bold tracking-tight text-charcoal">
+        Apply for this role
+      </h2>
+      <ApplicationFormBody
+        jobId={jobId}
+        trackingId={trackingId}
+        useUat={useUat}
+        idPrefix="desktop-application"
+      />
+    </div>
+  );
+}
+
+export default function ApplyForm({
+  jobId,
+  trackingId,
+  useUat,
+  children,
+}: {
+  jobId: string;
+  trackingId?: string;
+  useUat: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <Dialog>
+      {children}
+      <DialogContent className="max-w-lg min-w-0 bg-ivory-light border-0 shadow-2xl rounded-2xl p-6 md:p-8 outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 [&_*:focus]:outline-none lg:hidden">
+        <ApplicationFormBody
+          jobId={jobId}
+          trackingId={trackingId}
+          useUat={useUat}
+          idPrefix="mobile-application"
+        />
       </DialogContent>
     </Dialog>
   );
