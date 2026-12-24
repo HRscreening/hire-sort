@@ -5,6 +5,11 @@ export const AnalyticsEvent = {
   FREE_TOOL_DOWNLOADED: "free_tool_downloaded",
   FREE_TOOL_ERROR_SEEN: "free_tool_error_seen",
   JD_INPUT_MODE_CHANGED: "jd_input_mode_changed",
+  CAREERS_DIRECTORY_VIEWED: "careers_directory_viewed",
+  CAREERS_JOB_VIEWED: "careers_job_viewed",
+  CAREERS_APPLICATION_STARTED: "careers_application_started",
+  CAREERS_APPLICATION_COMPLETED: "careers_application_completed",
+  CAREERS_EMPLOYER_CTA_CLICKED: "careers_employer_cta_clicked",
 } as const;
 
 export type AnalyticsEventName =
@@ -39,4 +44,9 @@ export interface AnalyticsEventProperties {
     error_type: "limit" | "validation" | "network" | "unknown";
   };
   jd_input_mode_changed: { mode: "paste" | "upload" };
+  careers_directory_viewed: { page: number };
+  careers_job_viewed: { job_id: string };
+  careers_application_started: { job_id: string };
+  careers_application_completed: { job_id: string };
+  careers_employer_cta_clicked: { source: "directory" | "job" };
 }

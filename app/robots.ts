@@ -36,7 +36,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', allow: '/', disallow },
       ...aiSearchBots.map((userAgent) => ({ userAgent, allow: '/', disallow })),
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: [`${siteUrl}/sitemap.xml`, `${siteUrl}/careers/jobs-sitemap.xml`],
     host: siteUrl,
   };
 }

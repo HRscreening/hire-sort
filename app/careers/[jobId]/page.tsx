@@ -8,6 +8,7 @@ import Carousel from "./Carousel";
 import Footer from "@/components/layout/Footer";
 import ApplyForm, { ApplyFormTrigger, DesktopApplyForm } from "./ApplyForm";
 import type { ScreeningDetailsPublicResponseDTO } from "./types";
+import { CareersTracking, EmployerContactLink } from "../CareersTracking";
 
 type Params = Promise<{ jobId: string }>;
 type SearchParams = Promise<{
@@ -38,7 +39,7 @@ const fetchJobDetails = cache(async (jobId: string, useUat: boolean): Promise<{ 
       return { data: null, status: 500 };
     }
 
-    const url = `${apiBase}/api/v1/screenings/${jobId}/get-job-details-public`
+    const url = `${apiBase}/api/v2/screenings/${jobId}/get-job-details-public`
     const res = await fetch(url, {
       cache: "no-store",
     });
@@ -74,6 +75,10 @@ export async function generateMetadata({
     return { title: "Job Not Found - HireSort", robots: { index: false, follow: false } };
   }
 
+  if (job.status !== "open") {
+    return { title: "This job has closed", description: "Browse current openings at companies hiring with HireSort.", robots: { index: false, follow: true }, alternates: { canonical: `/careers/${jobId}` } };
+  }
+
   const url = `/careers/${jobId}`;
   const title = `${job.title} ${job.company_name ? `at ${job.company_name}` : ""} | Careers`;
   const description = job.job_summary || `Apply for ${job.title} at ${job.company_name || "our team"}. Submit your application today.`;
@@ -81,7 +86,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    robots: { index: true, follow: true },
+    robots: { index: !useUat, follow: true },
     alternates: { canonical: url },
     openGraph: {
       type: "website",
@@ -104,38 +109,44 @@ export async function generateMetadata({
  */
 function buildJobPostingJsonLd(job: ScreeningDetailsPublicResponseDTO, jobId: string) {
   // Normalize employment type to Schema.org standards
-  let empType = "FULL_TIME";
+  let empType: string | undefined;
   const typeLower = (job.employment_type || "").toLowerCase();
   if (typeLower.includes("part")) empType = "PART_TIME";
   else if (typeLower.includes("contract")) empType = "CONTRACTOR";
   else if (typeLower.includes("intern")) empType = "INTERN";
   else if (typeLower.includes("temporary")) empType = "TEMPORARY";
+  else if (typeLower.includes("full")) empType = "FULL_TIME";
 
   return {
     "@context": "https://schema.org/",
     "@type": "JobPosting",
     title: job.title,
-    description: job.details || job.job_summary || job.title,
+    description: cleanDetailsHtml(job.details) || job.job_summary,
     identifier: {
       "@type": "PropertyValue",
       name: "HireSort",
       value: jobId,
     },
-    datePosted: job.posted_at || new Date().toISOString(),
-    employmentType: empType,
+    datePosted: job.posted_at,
+    ...(job.valid_through ? { validThrough: job.valid_through } : {}),
+    ...(empType ? { employmentType: empType } : {}),
     hiringOrganization: {
       "@type": "Organization",
-      name: job.company_name || "HireSort",
-      logo: `${SITE_URL}/logo.png`,
+      name: job.company_name,
+      ...(job.employer_logo_url ? { logo: job.employer_logo_url } : {}),
+      ...(job.employer_website_url ? { sameAs: job.employer_website_url } : {}),
     },
-    jobLocation: {
+    ...(job.is_remote ? {
+      jobLocationType: "TELECOMMUTE",
+      applicantLocationRequirements: { "@type": "Country", name: job.location_country_code },
+    } : { jobLocation: {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        addressLocality: job.location || "Remote",
-        addressCountry: "IN",
+        ...(job.location ? { addressLocality: job.location } : {}),
+        addressCountry: job.location_country_code,
       },
-    },
+    } }),
     directApply: true,
   };
 }
@@ -219,51 +230,32 @@ export default async function JobPage({
     notFound();
   }
 
-  // Handle internal server error state beautifully
+  // A temporary backend failure must not look like a valid job page to crawlers.
   if (status >= 500 || !job) {
-    return (
-      <>
-        <HomeLogoLink />
-        <main id="main" className="flex-1 flex items-center justify-center min-h-[60vh] bg-ivory px-6 py-20 text-center">
-          <div className="max-w-md w-full rounded-2xl border border-line-soft bg-ivory-light p-8 shadow-card">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-600 mb-6">
-              <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-            </div>
-            <h1 className="text-2xl font-bold text-charcoal tracking-tight">Failed to load job details</h1>
-            <p className="mt-3 text-sm text-charcoal-lt leading-relaxed">
-              We encountered a temporary server error while retrieving this listing. Please reload or try again later.
-            </p>
-            <a
-              href={`/careers/${jobId}`}
-              aria-label="Reload page"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-charcoal px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-accent focus:outline-none"
-            >
-              Reload Page
-            </a>
-          </div>
-        </main>
-        <Carousel />
-        <Footer />
-      </>
-    );
+    throw new Error(`Unable to load job details (${status})`);
   }
 
   const cleanedDetails = cleanDetailsHtml(job.details);
   const displayDepartment = getDisplayDepartment(job);
 
+  if (job.status !== "open") {
+    return <><HomeLogoLink /><main id="main" className="mx-auto flex min-h-[60vh] max-w-3xl flex-col justify-center px-6 py-20 text-center"><h1 className="text-3xl font-bold text-charcoal">This job has closed</h1><p className="mt-4 text-charcoal-md">Applications are no longer being accepted for this role.</p><Link href="/careers" className="mt-6 font-semibold text-accent">Browse current openings →</Link></main><Footer /></>;
+  }
+
+  const hasValidJobSchema = Boolean(job.company_name && job.posted_at && !Number.isNaN(Date.parse(job.posted_at)) && cleanedDetails && job.location_country_code && (job.is_remote || job.location));
+
   return (
     <>
       {/* Server-rendered JSON-LD — present in the raw HTML for Google crawl bots. */}
-      <script
+      {hasValidJobSchema && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: jsonLdString(buildJobPostingJsonLd(job, jobId)),
         }}
-      />
+      />}
 
       <ApplyForm jobId={jobId} trackingId={trackingId} useUat={useUat}>
+        <CareersTracking jobId={jobId} />
         <JobTopBar job={job} />
         <main id="main" className="min-h-screen bg-ivory pb-16">
         
@@ -333,15 +325,15 @@ export default async function JobPage({
                   </div>
                   <div>
                     <span className="text-neutral-500 font-semibold block uppercase text-[10px]">Work Arrangement</span>
-                    <span className="font-bold text-charcoal text-sm mt-0.5 block">{job.work_arrangement || "Remote"}</span>
+                    <span className="font-bold text-charcoal text-sm mt-0.5 block">{job.work_arrangement || "Not specified"}</span>
                   </div>
                   <div>
                     <span className="text-neutral-500 font-semibold block uppercase text-[10px]">Location</span>
-                    <span className="font-bold text-charcoal text-sm mt-0.5 block">{job.location || "Remote"}</span>
+                    <span className="font-bold text-charcoal text-sm mt-0.5 block">{job.location || "Not specified"}</span>
                   </div>
                   <div>
                     <span className="text-neutral-500 font-semibold block uppercase text-[10px]">Role Type</span>
-                    <span className="font-bold text-charcoal text-sm mt-0.5 block">{job.employment_type || "Full-time"}</span>
+                    <span className="font-bold text-charcoal text-sm mt-0.5 block">{job.employment_type || "Not specified"}</span>
                   </div>
                   {job.salary && (
                     <div className="col-span-2 sm:col-span-1">
@@ -400,18 +392,18 @@ export default async function JobPage({
             </div>
 
             <div className="mt-6 flex flex-col gap-2.5 border-t border-line-soft pt-5 sm:flex-row">
-              <a
-                href="/contact"
+              <EmployerContactLink
+                source="job"
                 className="inline-flex h-10 items-center justify-center rounded-xl bg-charcoal px-6 text-sm font-semibold text-ivory no-underline transition-all duration-200 hover:scale-[1.02] hover:bg-accent active:scale-[0.98]"
               >
-                Book a Demo
-              </a>
-              <a
-                href="/free-tools"
+                Contact HireSort
+              </EmployerContactLink>
+              <Link
+                href="/careers"
                 className="inline-flex h-10 items-center justify-center rounded-xl border border-line-soft bg-ivory px-6 text-sm font-semibold text-charcoal no-underline transition-all duration-200 hover:scale-[1.02] hover:border-accent hover:text-accent active:scale-[0.98]"
               >
-                Contact Us
-              </a>
+                Browse Open Jobs
+              </Link>
             </div>
           </div>
         </section>

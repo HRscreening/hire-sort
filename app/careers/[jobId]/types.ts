@@ -1,4 +1,5 @@
 export type ScreeningDetailsPublicResponseDTO = {
+    status: "open" | "closed";
     title: string;
     company_name?: string | null;
     jd_url?: string | null;
@@ -10,4 +11,10 @@ export type ScreeningDetailsPublicResponseDTO = {
     department?: string | null;
     details?: string | null;
     posted_at?: string | null;
+    updated_at?: string | null;
+    valid_through?: string | null;
+    location_country_code?: string | null;
+    is_remote?: boolean | null;
+    employer_logo_url?: string | null;
+    employer_website_url?: string | null;
 };

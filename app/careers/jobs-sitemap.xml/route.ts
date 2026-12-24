@@ -1,26 +1,24 @@
+import { getAllPublicJobs, jobLastModified } from "@/lib/careers";
 import { SITE_URL } from "@/lib/seo";
-import { TEST_JOB } from "@/lib/test-job";
 
-// Standalone jobs sitemap for the careers harness. Not wired into the main
-// sitemap/robots — reference it manually when ready.
+export const dynamic = "force-dynamic";
+
+function xmlEscape(value: string) {
+  return value.replace(/[<>&"']/g, (character) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[character]!);
+}
+
 export async function GET() {
-  const loc = `${SITE_URL}/careers/${TEST_JOB.id}`;
-  const lastmod = new Date().toISOString().split("T")[0];
-
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>`;
-
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
-  });
+  try {
+    const jobs = await getAllPublicJobs();
+    const entries = jobs.map((job) => {
+      const url = `${SITE_URL}/careers/${encodeURIComponent(job.id)}`;
+      const updated = jobLastModified(job);
+      return `<url><loc>${xmlEscape(url)}</loc>${updated ? `<lastmod>${updated.toISOString()}</lastmod>` : ""}</url>`;
+    });
+    const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries.join("")}</urlset>`;
+    return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, s-maxage=300" } });
+  } catch (error) {
+    console.error("Unable to build jobs sitemap", error);
+    return new Response("Jobs sitemap temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
 }
