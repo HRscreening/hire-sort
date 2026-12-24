@@ -31,4 +31,4 @@ export const breadcrumbJsonLd = (crumbs: BreadcrumbCrumb[]) => {
  * Serializes a JSON-LD object into a string suitable for
  * `<script type="application/ld+json" dangerouslySetInnerHTML={...} />`.
  */
-export const jsonLdString = (obj: unknown) => JSON.stringify(obj);
+export const jsonLdString = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c');

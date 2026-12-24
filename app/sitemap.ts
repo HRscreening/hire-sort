@@ -14,12 +14,13 @@ import { getAllScorecards } from '@/app/(public)/resources/scorecards/_data';
 import { getAllScreeningRubrics } from '@/app/(public)/resources/screening-rubrics/_data';
 import { getAllHiringGuides } from '@/app/(public)/resources/hiring-guides/_data';
 import { getAllToolDetails } from '@/app/(public)/free-tools/_data/details';
-import { TEST_JOB } from '@/lib/test-job';
+import { getAllPublicJobs, jobLastModified } from '@/lib/careers';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
 
 export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 /**
  * Stable lastModified dates for static pages. Bump the relevant date when the
@@ -47,6 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/faqs`, lastModified: STATIC_PAGE_UPDATED.faqs, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/privacy`, lastModified: STATIC_PAGE_UPDATED.privacy, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${siteUrl}/terms`, lastModified: STATIC_PAGE_UPDATED.terms, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${siteUrl}/careers`, changeFrequency: 'daily', priority: 0.8 },
   ];
 
   const posts = await getAllPosts();
@@ -146,14 +148,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/product`, lastModified: sectionIndex, changeFrequency: 'weekly', priority: 0.85 },
   ];
 
-  const jobRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${siteUrl}/careers/${TEST_JOB.id}`,
-      lastModified: new Date(TEST_JOB.datePosted),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-  ];
+  const jobs = await getAllPublicJobs();
+  const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => {
+    const lastModified = jobLastModified(job);
+    return {
+      url: `${siteUrl}/careers/${encodeURIComponent(job.id)}`,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 
   // Dedicated, indexable SEO pages for each free tool (the interactive apps
   // themselves canonicalize elsewhere; these detail pages carry the content).

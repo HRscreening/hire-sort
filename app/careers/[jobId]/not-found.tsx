@@ -20,10 +20,10 @@ export default function JobNotFound() {
             The job listing you&apos;re looking for doesn&apos;t exist or may have been removed. Please check the URL or browse our other openings.
           </p>
           <Link
-            href="/"
+            href="/careers"
             className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-charcoal px-4 py-2.5 text-sm font-semibold text-ivory no-underline transition-colors hover:bg-accent focus:outline-none"
           >
-            Back to Home
+            Browse Open Jobs
           </Link>
         </div>
       </main>

@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import type { ReactNode } from "react";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog"
+import { AnalyticsEvent, useAnalytics } from "@/analytics";
 
 
 type Status =
@@ -47,6 +48,7 @@ function ApplicationFormBody({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const analytics = useAnalytics();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -69,6 +71,7 @@ function ApplicationFormBody({
     }
 
     setStatus({ kind: "submitting" });
+    analytics.track(AnalyticsEvent.CAREERS_APPLICATION_STARTED, { job_id: jobId });
 
     try {
       const uploadUrl = `/api/screenings/${jobId}/upload-resume${useUat ? "?uat=true" : ""}`;
@@ -126,6 +129,7 @@ function ApplicationFormBody({
         message: "Application submitted successfully! We’ll review your application and be in touch if you’re selected for the next stage.",
       });
       setSelectedFile(null);
+      analytics.track(AnalyticsEvent.CAREERS_APPLICATION_COMPLETED, { job_id: jobId });
       form.reset();
     } catch (err) {
       setStatus({
