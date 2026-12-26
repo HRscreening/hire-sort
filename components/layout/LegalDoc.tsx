@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { pageEase, pageFadeUp, pageStagger } from './PageHero';
 import { trackEvent } from '@/lib/google_analytics_tracker';
+import { companyContact } from '@/lib/companyContact';
 
 export type LegalBlock =
   | { type: 'p'; text: string }
@@ -162,7 +163,7 @@ export const LegalDoc = ({
               </div>
             </div>
             <a
-              href="mailto:support@hiresort.ai"
+              href={companyContact.emailHref}
               onClick={() => trackEvent('email_support_click', { location: trackingLocation })}
               className="inline-flex items-center justify-center gap-2 rounded-md border border-copper bg-copper px-5 py-2.5 text-[14px] font-semibold leading-none text-white no-underline transition-colors hover:bg-copper-dark"
             >

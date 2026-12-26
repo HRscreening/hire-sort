@@ -4,6 +4,7 @@ import { FileText, Calendar } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { LegalDoc, type LegalSection } from '@/components/layout/LegalDoc';
 import { sections } from './_data';
+import { companyContact } from '@/lib/companyContact';
 
 const dateChipClass =
   'inline-flex items-center gap-2 rounded-full border border-line-soft bg-white px-3 py-1.5 text-[12.5px] font-medium text-charcoal-md shadow-soft';
@@ -50,7 +51,7 @@ const TermsClient = () => {
         }
         calloutTitle="Questions about these Terms?"
         calloutSub="Reach out and a real human will reply."
-        calloutCta="Email support@hiresort.ai"
+        calloutCta={`Email ${companyContact.email}`}
         trackingLocation="terms"
       />
     </>

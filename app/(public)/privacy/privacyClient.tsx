@@ -4,6 +4,7 @@ import { Shield, Calendar } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { LegalDoc, type LegalSection } from '@/components/layout/LegalDoc';
 import { sections } from './_data';
+import { companyContact } from '@/lib/companyContact';
 
 const PrivacyClient = () => {
   return (
@@ -44,7 +45,7 @@ const PrivacyClient = () => {
         }
         calloutTitle="Questions about your privacy?"
         calloutSub="A real human reads every message."
-        calloutCta="Email support@hiresort.ai"
+        calloutCta={`Email ${companyContact.email}`}
         trackingLocation="privacy"
       />
     </>

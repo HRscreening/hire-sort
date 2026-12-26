@@ -7,6 +7,7 @@ import { motion, type Variants } from 'framer-motion';
 import {Phone, Mail} from 'lucide-react';
 import { AnalyticsEvent, useAnalytics } from '@/analytics';
 import { NVIDIA_LEGAL_LINE } from '@/lib/nvidiaInception';
+import { companyContact } from '@/lib/companyContact';
 
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -102,10 +103,12 @@ const Footer = () => {
 
           <div className="mt-6 justify-start items-start gap-4 text-[14px]">
             <a 
-            href="mailto:support@hiresort.ai">
-            <span className='flex items-center gap-2'><Mail size={14} /> support@hiresort.ai</span>
+            href={companyContact.emailHref}>
+            <span className='flex items-center gap-2'><Mail size={14} /> {companyContact.email}</span>
             </a>
-            <span className='flex items-center gap-2'><Phone size={14}/> +91 9870345396 </span>
+            <a href={companyContact.phoneHref}>
+              <span className='flex items-center gap-2'><Phone size={14}/> {companyContact.phone}</span>
+            </a>
           </div>
         
 

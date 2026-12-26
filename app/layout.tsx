@@ -6,6 +6,7 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 import BfcacheRemount from '@/components/layout/BfcacheRemount';
 import { AnalyticsProvider } from "@/analytics";
+import { companyContact } from '@/lib/companyContact';
 
 const gtagKey = process.env.NEXT_PUBLIC_GA_ID || ''
 
@@ -115,13 +116,15 @@ const organizationJsonLd = {
   legalName: 'Alignment AI Labs Pvt Ltd',
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
-  email: 'support@hiresort.ai',
+  email: companyContact.email,
+  telephone: companyContact.phone,
   description:
     'AI resume screening software that ranks candidates with explainable scores.',
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',
-    email: 'support@hiresort.ai',
+    email: companyContact.email,
+    telephone: companyContact.phone,
     availableLanguage: ['English'],
   },
 };

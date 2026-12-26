@@ -1,3 +1,5 @@
+import { companyContact } from '@/lib/companyContact';
+
 export type Block =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
@@ -18,7 +20,7 @@ export const sections: Section[] = [
     blocks: [
       {
         type: "p",
-        text: "Legal entity: Alignment AI Labs Pvt Ltd. Email: support@hiresort.ai. Website: www.hiresort.ai.",
+        text: `Legal entity: Alignment AI Labs Pvt Ltd. Email: ${companyContact.email}. Website: www.hiresort.ai.`,
       },
       {
         type: "p",
@@ -320,7 +322,7 @@ export const sections: Section[] = [
       },
       {
         type: "p",
-        text: "To exercise your rights, contact us at support@hiresort.ai.",
+        text: `To exercise your rights, contact us at ${companyContact.email}.`,
       },
       {
         type: "p",
@@ -339,7 +341,7 @@ export const sections: Section[] = [
       },
       {
         type: "p",
-        text: "You may submit requests by contacting us at support@hiresort.ai.",
+        text: `You may submit requests by contacting us at ${companyContact.email}.`,
       },
       {
         type: "p",
@@ -409,7 +411,7 @@ export const sections: Section[] = [
     blocks: [
       {
         type: "p",
-        text: "If you have questions, requests, or complaints regarding this Privacy Policy or our data practices, contact Alignment AI Labs Pvt Ltd at support@hiresort.ai or visit www.hiresort.ai.",
+        text: `If you have questions, requests, or complaints regarding this Privacy Policy or our data practices, contact Alignment AI Labs Pvt Ltd at ${companyContact.email} or visit www.hiresort.ai.`,
       },
     ],
   },

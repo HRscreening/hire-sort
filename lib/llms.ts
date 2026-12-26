@@ -1,5 +1,6 @@
 import 'server-only';
 import { SITE_URL } from './seo';
+import { companyContact } from './companyContact';
 import { getAllPosts, type BlogPost } from '@/app/(public)/blog/_lib/posts';
 import {
   getComparisonSlugs,
@@ -84,7 +85,7 @@ const staticOptional: Entry[] = [
     url: `${SITE_URL}/contact`,
     title: 'Contact HireSort',
     oneLine: 'Contact the HireSort team for support, sales, and partnership inquiries.',
-    longSummary: 'Support, sales, and partnership inquiries can be sent to support@hiresort.ai. Self-serve signup is available at app.hiresort.ai.',
+    longSummary: `Support, sales, and partnership inquiries can be sent to ${companyContact.email}. Self-serve signup is available at app.hiresort.ai.`,
   },
   {
     url: `${SITE_URL}/faqs`,

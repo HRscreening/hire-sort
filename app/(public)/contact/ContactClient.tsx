@@ -13,6 +13,7 @@ import { motion } from 'framer-motion';
 import { PageHero, pageEase, pageFadeUp } from '@/components/layout/PageHero';
 import { trackFormSubmit } from '@/lib/google_analytics_tracker';
 import { saveQuery } from './saveQuery';
+import { companyContact } from '@/lib/companyContact';
 
 type FormState = {
   name: string;
@@ -136,10 +137,10 @@ const ContactClient = () => {
               <div>
                 <div className={infoLabelClass}>Email</div>
                 <a
-                  href="mailto:support@hiresort.ai"
+                  href={companyContact.emailHref}
                   className={`${infoValueClass} transition-colors hover:text-accent`}
                 >
-                  support@hiresort.ai
+                  {companyContact.email}
                 </a>
               </div>
             </motion.div>
@@ -151,10 +152,10 @@ const ContactClient = () => {
               <div>
                 <div className={infoLabelClass}>Phone</div>
                 <a
-                  href="tel:+918789733414"
+                  href={companyContact.phoneHref}
                   className={`${infoValueClass} transition-colors hover:text-accent`}
                 >
-                  +91 9870345396
+                  {companyContact.phone}
                 </a>
               </div>
             </motion.div>

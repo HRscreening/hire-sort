@@ -1,3 +1,5 @@
+import { companyContact } from '@/lib/companyContact';
+
 export type Block =
   | { type: "p"; text: string }
   | { type: "p-upper"; text: string }
@@ -338,7 +340,7 @@ export const sections: Section[] = [
     blocks: [
       {
         type: "p",
-        text: "If you have questions about these Terms, please contact us at Alignment AI Labs Pvt Ltd — support@hiresort.ai — www.hiresort.ai.",
+        text: `If you have questions about these Terms, please contact us at Alignment AI Labs Pvt Ltd — ${companyContact.email} — www.hiresort.ai.`,
       },
     ],
   },

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ContactClient from './ContactClient';
 import { breadcrumbJsonLd, jsonLdString, SITE_URL } from '@/lib/seo';
+import { companyContact } from '@/lib/companyContact';
 
 export const metadata: Metadata = {
   title: 'Contact HireSort',
@@ -35,13 +36,13 @@ const contactPageJsonLd = {
   mainEntity: {
     '@type': 'Organization',
     name: 'HireSort',
-    email: 'support@hiresort.ai',
-    telephone: '+91 9870345396',
+    email: companyContact.email,
+    telephone: companyContact.phone,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      email: 'support@hiresort.ai',
-      telephone: '+91 9870345396',
+      email: companyContact.email,
+      telephone: companyContact.phone,
       availableLanguage: ['English'],
     },
   },
