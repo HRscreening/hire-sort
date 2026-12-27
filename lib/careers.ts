@@ -19,6 +19,18 @@ export type PublicJobsPage = {
   total: number;
 };
 
+type ApiJob = PublicJob & {
+  structured_job_data?: {
+    title: string;
+    summary?: string | null;
+    company_name?: string | null;
+    location_country?: string | null;
+    location_locality?: string | null;
+    fully_remote?: boolean | null;
+    employment_type?: string | null;
+  };
+};
+
 export function jobLastModified(job: PublicJob): Date | null {
   const updated = job.updated_at ? new Date(job.updated_at) : null;
   if (updated && !Number.isNaN(updated.getTime())) return updated;
@@ -33,16 +45,33 @@ function apiBase() {
 }
 
 export async function getPublicJobs(page: number, pageSize = CAREERS_PAGE_SIZE): Promise<PublicJobsPage> {
-  const url = new URL(`${apiBase()}/api/v2/careers/jobs`);
+  const url = new URL(`${apiBase()}/api/v2/screenings/jobs`);
   url.searchParams.set("page", String(page));
   url.searchParams.set("page_size", String(pageSize));
   const response = await fetch(url, { next: { revalidate: 300 } });
-  if (!response.ok) throw new Error(`Careers API returned ${response.status}`);
-  const data: PublicJobsPage = await response.json();
+  if (!response.ok) throw new Error(`Job listings API returned ${response.status}`);
+  const data: Omit<PublicJobsPage, "items"> & { items: ApiJob[] } = await response.json();
   if (!Array.isArray(data.items) || data.page !== page || data.page_size !== pageSize || !Number.isSafeInteger(data.total) || data.total < 0) {
-    throw new Error("Invalid careers API response");
+    throw new Error("Invalid job listings API response");
   }
-  return data;
+  return {
+    ...data,
+    items: data.items.map((job) => {
+      const structured = job.structured_job_data;
+      if (!structured) return job;
+      return {
+        id: job.id,
+        title: structured.title,
+        company_name: structured.company_name || "",
+        location: [structured.location_locality, structured.location_country].filter(Boolean).join(", ") || null,
+        work_arrangement: structured.fully_remote ? "Fully remote" : null,
+        employment_type: structured.employment_type?.replaceAll("_", " ") || null,
+        job_summary: structured.summary || null,
+        posted_at: job.posted_at,
+        updated_at: job.updated_at,
+      };
+    }),
+  };
 }
 
 export async function getAllPublicJobs(): Promise<PublicJob[]> {

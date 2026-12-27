@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/faqs`, lastModified: STATIC_PAGE_UPDATED.faqs, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/privacy`, lastModified: STATIC_PAGE_UPDATED.privacy, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${siteUrl}/terms`, lastModified: STATIC_PAGE_UPDATED.terms, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${siteUrl}/careers`, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${siteUrl}/job-listings`, changeFrequency: 'daily', priority: 0.8 },
   ];
 
   const posts = await getAllPosts();
@@ -152,7 +152,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => {
     const lastModified = jobLastModified(job);
     return {
-      url: `${siteUrl}/careers/${encodeURIComponent(job.id)}`,
+      url: `${siteUrl}/job-listings/${encodeURIComponent(job.id)}`,
       ...(lastModified ? { lastModified } : {}),
     };
   });

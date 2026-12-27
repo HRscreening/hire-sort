@@ -11,7 +11,7 @@ export async function GET() {
   try {
     const jobs = await getAllPublicJobs();
     const entries = jobs.map((job) => {
-      const url = `${SITE_URL}/careers/${encodeURIComponent(job.id)}`;
+      const url = `${SITE_URL}/job-listings/${encodeURIComponent(job.id)}`;
       const updated = jobLastModified(job);
       return `<url><loc>${xmlEscape(url)}</loc>${updated ? `<lastmod>${updated.toISOString()}</lastmod>` : ""}</url>`;
     });

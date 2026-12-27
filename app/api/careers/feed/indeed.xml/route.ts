@@ -6,7 +6,7 @@ const cdata = (v: string) => `<![CDATA[${v}]]>`;
 // Indeed XML job feed. Every URL is absolute and the apply post URL is
 // percent-encoded inside the indeed-apply-data block.
 export async function GET() {
-  const jobUrl = `${SITE_URL}/careers/${TEST_JOB.id}`;
+  const jobUrl = `${SITE_URL}/job-listings/${TEST_JOB.id}`;
   const postUrl = `${SITE_URL}/api/careers/webhooks/indeed-apply`;
   const lastBuild = new Date().toUTCString(); // RFC 1123 / RFC 2822 compatible
   const datePosted = new Date(TEST_JOB.datePosted).toUTCString();

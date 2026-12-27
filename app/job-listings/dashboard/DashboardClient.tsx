@@ -33,7 +33,7 @@ function buildSamplePayload(id: string) {
       jobId: "HS-001",
       jobTitle: "Senior Backend Engineer",
       jobCompany: "hiresort",
-      jobUrl: "/careers/HS-001",
+      jobUrl: "/job-listings/HS-001",
     },
     applicant: {
       fullName: "Priya Sharma",
@@ -123,7 +123,7 @@ export default function DashboardClient() {
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10">
-      <h1 className="text-2xl font-bold text-gray-900">Careers — Test Console</h1>
+      <h1 className="text-2xl font-bold text-gray-900">Job Listings — Test Console</h1>
       <p className="mt-1 text-sm text-gray-500">
         In-memory only. Data resets on server restart.
       </p>

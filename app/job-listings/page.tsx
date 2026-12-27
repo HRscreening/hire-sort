@@ -17,11 +17,11 @@ function pageNumber(value: string | string[] | undefined) {
   return Number.isSafeInteger(number) ? number : null;
 }
 
-const pathForPage = (page: number) => page === 1 ? "/careers" : `/careers?page=${page}`;
+const pathForPage = (page: number) => page === 1 ? "/job-listings" : `/job-listings?page=${page}`;
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const page = pageNumber((await searchParams).page);
-  if (page === null) return { title: "Careers", robots: { index: false, follow: true } };
+  if (page === null) return { title: "Job Listings", robots: { index: false, follow: true } };
   const title = page === 1 ? "Open Jobs at HireSort Client Companies" : `Open Jobs - Page ${page}`;
   const description = "Explore current opportunities at companies hiring with HireSort. Browse open roles and apply directly.";
   return {
@@ -32,7 +32,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   };
 }
 
-export default async function CareersPage({ searchParams }: Props) {
+export default async function JobListingsPage({ searchParams }: Props) {
   const page = pageNumber((await searchParams).page);
   if (page === null) notFound();
 
@@ -42,7 +42,7 @@ export default async function CareersPage({ searchParams }: Props) {
       <CareersTracking page={page} />
       <main id="main" className="mx-auto max-w-6xl px-6 py-16 text-charcoal">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Careers</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Job Listings</p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">Explore open jobs</h1>
           <p className="mt-5 text-lg text-charcoal-md">Browse opportunities at companies hiring with HireSort. Each listing links to the full role and application.</p>
         </div>

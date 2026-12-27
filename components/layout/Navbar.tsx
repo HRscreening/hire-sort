@@ -243,7 +243,7 @@ const navLinks: NavEntry[] = [
   { kind: 'mega', key: 'resources', label: 'Resources', config: resourcesMega },
   { kind: 'mega', key: 'tools', label: 'Free tools', href: '/free-tools', config: toolsMega },
   { kind: 'link', href: '/blog', label: 'Blog' },
-  { kind: 'link', href: '/careers', label: 'Careers' },
+  { kind: 'link', href: '/job-listings', label: 'Job Listings' },
   { kind: 'link', href: '/pricing', label: 'Pricing' },
 ];
 

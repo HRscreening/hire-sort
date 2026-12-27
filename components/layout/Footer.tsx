@@ -53,7 +53,7 @@ const columns: FooterColumn[] = [
     title: 'Company',
     links: [
       { label: 'About', to: '/about' },
-      { label: 'Careers', to: '/careers' },
+      { label: 'Job Listings', to: '/job-listings' },
       { label: 'Contact', to: '/contact' },
     ],
   },

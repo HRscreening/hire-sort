@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CAREERS_PAGE_SIZE, getPublicJobs } from "@/lib/careers";
 import { PaginationLink } from "./PaginationLink";
 
-const pathForPage = (page: number) => page === 1 ? "/careers" : `/careers?page=${page}`;
+const pathForPage = (page: number) => page === 1 ? "/job-listings" : `/job-listings?page=${page}`;
 
 export function JobResultsLoading() {
   return (
@@ -42,11 +42,11 @@ export default async function JobResults({ page }: { page: number }) {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {result.items.map((job) => (
             <article key={job.id} className="rounded-2xl border border-line-soft bg-ivory-light p-6 shadow-soft">
-              <h3 className="text-xl font-bold"><Link href={`/careers/${encodeURIComponent(job.id)}`} className="hover:text-accent">{job.title}</Link></h3>
+              <h3 className="text-xl font-bold"><Link href={`/job-listings/${encodeURIComponent(job.id)}`} className="hover:text-accent">{job.title}</Link></h3>
               <p className="mt-2 font-medium text-charcoal-md">{job.company_name}</p>
               <p className="mt-2 text-sm text-charcoal-lt">{[job.location, job.work_arrangement, job.employment_type].filter(Boolean).join(" · ")}</p>
               {job.job_summary && <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-charcoal-md">{job.job_summary}</p>}
-              <Link href={`/careers/${encodeURIComponent(job.id)}`} className="mt-5 inline-block text-sm font-semibold text-accent">View role →</Link>
+              <Link href={`/job-listings/${encodeURIComponent(job.id)}`} className="mt-5 inline-block text-sm font-semibold text-accent">View role →</Link>
             </article>
           ))}
         </div>

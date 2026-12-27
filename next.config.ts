@@ -106,6 +106,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/careers',
+        destination: '/job-listings',
+        permanent: true,
+      },
+      {
+        source: '/careers/:path+',
+        destination: '/job-listings/:path+',
+        permanent: true,
+      },
+      {
         source: '/blog/best-ai-resume-screening-software',
         destination: '/resources/best/ai-resume-screening-software',
         permanent: true,
