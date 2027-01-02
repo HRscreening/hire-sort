@@ -20,6 +20,7 @@ export type BlogPost = {
   publishedAt: string;
   updatedAt?: string;
   readingTime: string;
+  showProductLinks: boolean;
   coverImage?: string;
   coverAlt: string;
   category: string;
@@ -48,6 +49,7 @@ const toBlogPost = (post: BlogPostInput): BlogPost => ({
   publishedAt: new Date(post.publishedAt).toISOString(),
   updatedAt: post.updatedAt ? new Date(post.updatedAt).toISOString() : undefined,
   readingTime: post.readingTime,
+  showProductLinks: post.showProductLinks,
   coverImage: post.coverImage ?? undefined,
   coverAlt: post.coverAlt ?? '',
   category: post.category ?? '',

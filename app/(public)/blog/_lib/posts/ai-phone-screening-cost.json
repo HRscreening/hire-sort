@@ -1,0 +1,102 @@
+{
+  "slug": "ai-phone-screening-cost",
+  "title": "How much does AI phone screening cost?",
+  "subtitle": "Estimate cost per completed screen by dividing the cost of the screening batch by the number of candidates who finish. Include any billable missed calls, retries, and fixed platform costs in the numerator.",
+  "description": "Estimate cost per completed screen by dividing the cost of the screening batch by the number of candidates who finish. Include any billable missed calls, retries, and fixed platform costs in the numerator.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "AI phone screening",
+  "tags": [
+    "AI phone screening"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What pricing models should you compare?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check the billing unit and the event that triggers a charge. A plan minimum, a billable attempt, and a completed screen can lead to different totals for the same volume."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Model",
+        "What to check"
+      ],
+      "rows": [
+        [
+          "Per interview",
+          "Whether the charge applies to starts, completed interviews, or both"
+        ],
+        [
+          "Per minute",
+          "How connected minutes are rounded and whether telephony is billed separately"
+        ],
+        [
+          "Subscription",
+          "What the fee includes, any minimum term, and how overages work"
+        ],
+        [
+          "Credits",
+          "How many credits each action uses and what happens when the allowance runs out"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do missed calls and retries change the estimate?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Count unique candidates who completed the screen in the denominator. In the numerator, include only the attempts and extras that the quote says are billable."
+    },
+    {
+      "type": "paragraph",
+      "text": "Suppose a provider charges $3 per billable attempt. If there are 40 billable attempts and 30 completed screens, the batch costs $120, or $4 per completion. These amounts are hypothetical. Add any plan fee allocated to the batch and reviewer time if you need a fully loaded estimate."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where can you check HireSort’s current rates?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the public credit-rate table for the phone-screen rate and the plan comparison for prices and included credits. Ask how a particular missed or interrupted call is treated before budgeting for retries."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "Recruitment cost calculator",
+          "href": "/free-tools/recruitment-cost-calculator"
+        },
+        {
+          "label": "HireSort credit rates",
+          "href": "/pricing#rate"
+        },
+        {
+          "label": "Twilio documentation on voice minute billing",
+          "href": "https://help.twilio.com/articles/223179868-How-much-will-my-application-cost-per-minute-"
+        },
+        {
+          "label": "How AI phone screening works",
+          "href": "/resources/hiring-guides/how-ai-phone-screening-works"
+        },
+        {
+          "label": "Phone screening software comparison",
+          "href": "/blog/best-ai-phone-screening-software"
+        }
+      ]
+    }
+  ]
+}

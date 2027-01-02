@@ -15,7 +15,7 @@ const sharedFaqs = [
   {
     id: 'how-much-time',
     question: 'How much time can HireSort save?',
-    answer: ['HireSort is designed to reduce manual recruiting time and effort by 50%-90% across sourcing, screening, calls, interviews, and shortlist preparation.'],
+    answer: ['HireSort reduces repetitive work across sourcing, screening, calls, interviews, and shortlist preparation.'],
   },
   {
     id: 'ai-phone-screening',

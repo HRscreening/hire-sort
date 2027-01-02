@@ -1,0 +1,101 @@
+{
+  "slug": "screen-candidates-across-time-zones",
+  "title": "How do you screen candidates across time zones?",
+  "subtitle": "Ask candidates for their local availability, send invitations with an explicit time zone, and keep a recruiter responsible for rescheduling and missed calls. Offer another screening format when the call window or format creates a barrier.",
+  "description": "Ask candidates for their local availability, send invitations with an explicit time zone, and keep a recruiter responsible for rescheduling and missed calls. Offer another screening format when the call window or format creates a barrier.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "AI phone screening",
+  "tags": [
+    "AI phone screening"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How should recruiters store and confirm availability?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Store a named time zone, such as America/New_York, with the candidate’s preferred local hours. Convert each date separately, since offset rules can change with daylight saving time."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Situation",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Time zone is missing",
+          "Ask the candidate to confirm it before scheduling"
+        ],
+        [
+          "Candidate cannot make the window",
+          "Offer another slot or screening format"
+        ],
+        [
+          "Call reaches voicemail",
+          "Record it as missed. Use the approved voicemail message and share a way to reschedule."
+        ],
+        [
+          "Call goes unanswered",
+          "Send the approved follow-up with a new local-time slot or contact option. Follow the agreed retry schedule."
+        ],
+        [
+          "Call disconnects partway through",
+          "Record which answers were captured and route the missing answers for a retry or recruiter follow-up."
+        ],
+        [
+          "Call is completed",
+          "Send the recorded answers and any unresolved questions to a recruiter for review."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What does a cross-time-zone call window look like?"
+    },
+    {
+      "type": "paragraph",
+      "text": "In an illustrative example, a candidate in London and a recruiter in New York both accept 3 p.m. London time. Send the candidate the London time and the date, and let the calendar calculate the New York time for that date."
+    },
+    {
+      "type": "paragraph",
+      "text": "If a candidate misses the call, keep them in a follow-up queue. A recruiter should review completed answers against the same role criteria and decide who advances."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "IANA Time Zone Database",
+          "href": "https://www.iana.org/time-zones"
+        },
+        {
+          "label": "U.S. Department of Justice guidance on accessible AI hiring",
+          "href": "https://www.ada.gov/resources/ai-guidance/"
+        },
+        {
+          "label": "How AI phone screening works",
+          "href": "/resources/hiring-guides/how-ai-phone-screening-works"
+        },
+        {
+          "label": "Missed-call follow-up example",
+          "href": "/resources/hiring-guides/how-ai-phone-screening-works#missed-ai-screening-call"
+        },
+        {
+          "label": "Estimating phone-screening costs",
+          "href": "/blog/ai-phone-screening-cost"
+        }
+      ]
+    }
+  ]
+}

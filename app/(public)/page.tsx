@@ -187,7 +187,7 @@ const homepageFaqJsonLd = {
       name: 'How much time can HireSort save?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'HireSort is designed to reduce manual recruiting time and effort by 50%-90% by automating sourcing, screening, phone screens, interviews, and shortlist preparation.',
+        text: 'HireSort automates parts of sourcing, screening, phone screens, interviews, and shortlist preparation for recruiter review.',
       },
     },
   ],

@@ -1,0 +1,98 @@
+{
+  "slug": "how-to-screen-1000-applicants",
+  "title": "How do you screen 1,000 applicants efficiently?",
+  "subtitle": "Define the role criteria first, check a mixed batch of applications with a recruiter, then screen in batches. Review results near the decision threshold and sample lower-ranked applications before deciding who moves forward.",
+  "description": "Define the role criteria first, check a mixed batch of applications with a recruiter, then screen in batches. Review results near the decision threshold and sample lower-ranked applications before deciding who moves forward.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "High-volume hiring",
+  "tags": [
+    "High-volume hiring"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What should you review before processing the full batch?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check that the same criteria work on clear matches, borderline applications, and records with missing evidence. Agree on which cases a recruiter must review and preserve the original applications."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Stage",
+        "What to record",
+        "Who reviews it"
+      ],
+      "rows": [
+        [
+          "Intake",
+          "Duplicates, unreadable files, and missing submissions",
+          "Recruiting operations"
+        ],
+        [
+          "Resume triage",
+          "Criterion-level evidence and unclear matches",
+          "Recruiter"
+        ],
+        [
+          "Phone screen",
+          "Attempted, completed, and pending calls",
+          "Recruiter or coordinator"
+        ],
+        [
+          "Shortlist",
+          "Evidence, unresolved questions, and advancement reason",
+          "Hiring manager and recruiter"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What could a 1,000-applicant workflow look like?"
+    },
+    {
+      "type": "paragraph",
+      "text": "In a hypothetical funnel, 1,000 applications might lead to 120 call invitations, 90 completed calls, and 30 recruiter-approved shortlist entries. Use figures like these to plan reviewer capacity."
+    },
+    {
+      "type": "paragraph",
+      "text": "If a reviewer needs five minutes for each of the 90 completed call summaries, reserve 7.5 reviewer hours for those summaries. Budget separately for calibration, the lower-ranked sample, and candidate follow-up."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "Recruitment cost calculator",
+          "href": "/free-tools/recruitment-cost-calculator"
+        },
+        {
+          "label": "OPM guidance on structured interviews",
+          "href": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/"
+        },
+        {
+          "label": "NIST AI Risk Management Framework",
+          "href": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "label": "Worked 300-application funnel",
+          "href": "/use-cases/high-volume-hiring"
+        },
+        {
+          "label": "High-volume hiring software comparison",
+          "href": "/resources/best/high-volume-hiring-software"
+        }
+      ]
+    }
+  ]
+}

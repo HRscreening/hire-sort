@@ -1,0 +1,93 @@
+{
+  "slug": "best-ai-phone-screening-software",
+  "title": "What are the best AI phone screening tools for a lean recruiting team?",
+  "subtitle": "Compare HireSort if phone calls should follow resume review, HeyMilo if you need phone and browser-based voice interviews, and Peoplebox Nova if you want phone screening within a broader recruiting platform. Use the same role and volume in every demo.",
+  "description": "Compare HireSort if phone calls should follow resume review, HeyMilo if you need phone and browser-based voice interviews, and Peoplebox Nova if you want phone screening within a broader recruiting platform. Use the same role and volume in every demo.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "AI phone screening",
+  "tags": [
+    "AI phone screening"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do HireSort, HeyMilo, and Peoplebox Nova compare?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start by choosing where the phone screen sits in your pipeline and what evidence the recruiter needs at the handoff. The comparison uses published vendor capabilities."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Tool",
+        "What the vendor documents",
+        "What to verify in a demo"
+      ],
+      "rows": [
+        [
+          "HireSort",
+          "Phone screens after resume screening, with structured recruiter notes",
+          "Which records and notes can be sent to your existing workflow"
+        ],
+        [
+          "HeyMilo",
+          "Phone and browser-based voice interviews, with scored responses",
+          "Who controls retry, scheduling, and ATS write-back rules"
+        ],
+        [
+          "Peoplebox Nova",
+          "Automated phone interviews alongside recruiting workflows",
+          "Which calling and integration features are included in the quote"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How should you test a 100-candidate month?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ask each vendor to quote the same 100-candidate scenario, with the same expected duration and retry assumptions. Compare price per completed screen and have a recruiter review an incomplete call before purchasing."
+    },
+    {
+      "type": "paragraph",
+      "text": "Use one script in all demos. For example, ask a support candidate to describe how they prioritized a shared queue, then check whether a recruiter can see the answer supporting the result."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "HireSort AI Phone Screening",
+          "href": "/product/ai-phone-screening"
+        },
+        {
+          "label": "HeyMilo AI Phone Interview",
+          "href": "https://www.heymilo.ai/product-feature/ai-phone-interview"
+        },
+        {
+          "label": "Peoplebox Nova recruiting features",
+          "href": "https://www.peoplebox.ai/"
+        },
+        {
+          "label": "How to estimate phone-screen costs",
+          "href": "/blog/ai-phone-screening-cost"
+        },
+        {
+          "label": "HeyMilo alternatives",
+          "href": "/blog/heymilo-alternatives"
+        }
+      ]
+    }
+  ]
+}

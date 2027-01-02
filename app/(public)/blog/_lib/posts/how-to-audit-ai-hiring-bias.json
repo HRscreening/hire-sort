@@ -1,0 +1,102 @@
+{
+  "slug": "how-to-audit-ai-hiring-bias",
+  "title": "How do you audit AI hiring bias?",
+  "subtitle": "Identify where the tool affects hiring decisions, record its inputs and scoring criteria, and examine outcomes at each affected stage. Keep an evidence trail for reviewer overrides, candidate accommodations, and changes to the workflow. Check the applicable rules before deciding what audit is required.",
+  "description": "Identify where the tool affects hiring decisions, record its inputs and scoring criteria, and examine outcomes at each affected stage. Keep an evidence trail for reviewer overrides, candidate accommodations, and changes to the workflow. Check the applicable rules before deciding what audit is required.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "AI hiring oversight",
+  "tags": [
+    "AI hiring oversight"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What records should you collect?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start with the role, tool and rubric versions, stage outcomes, how reviewers use the recommendation, and why an override was made. Agree with the audit owner on what group data can be used and how it will be protected."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Evidence",
+        "What it helps you check"
+      ],
+      "rows": [
+        [
+          "Tool version and role rubric",
+          "Whether every record was assessed under the same criteria"
+        ],
+        [
+          "Invitations, starts, completions, and advancements",
+          "Where candidates exit and which denominator is appropriate"
+        ],
+        [
+          "Score evidence and override notes",
+          "How decisions were made and where reviewers disagreed"
+        ],
+        [
+          "Accommodation and escalation workflow",
+          "Whether candidates could obtain an accessible path through screening"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How should you interpret a gap in advancement rates?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Treat it as a finding to investigate. Compare the stages separately, record the sample sizes and missing data, and check whether a scheduling, assessment, or review issue explains the pattern."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, if one group completes fewer phone screens but advances at a similar rate after completion, inspect invitation delivery, time-zone availability, and access to alternative formats before attributing the gap to scoring."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where should you check formal audit requirements?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use the regulator’s current guidance for the jurisdiction and tool involved. NYC’s DCWP describes bias-audit and notice requirements for covered automated employment decision tools. The U.S. Department of Justice provides guidance on disability discrimination and accessible screening."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "NYC DCWP automated employment decision tools guidance",
+          "href": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page"
+        },
+        {
+          "label": "U.S. Department of Justice AI and disability guidance",
+          "href": "https://www.ada.gov/resources/ai-guidance/"
+        },
+        {
+          "label": "NIST AI Risk Management Framework",
+          "href": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "label": "Measuring candidate screening accuracy",
+          "href": "/blog/how-accurate-is-ai-candidate-screening"
+        },
+        {
+          "label": "Scoring evidence for phone screens",
+          "href": "/resources/hiring-guides/how-ai-phone-screening-works#phone-screening-scoring-evidence"
+        }
+      ]
+    }
+  ]
+}

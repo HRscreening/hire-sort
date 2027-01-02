@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import type { PlanType } from '@/types/types';
 import type { PlanSpec, PlansResponse } from './PlanSpec.type';
 import Pricing from './_components/Pricing';
+import PricingAnswers from './_components/PricingAnswers';
+import { jsonLdString } from '@/lib/seo';
 
 const API_BASE = process.env.APP_BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || 'https://api.hiresort.ai';
 
@@ -13,7 +15,9 @@ async function fetchPlans(): Promise<PlanSpec[]> {
         });
         if (!res.ok) return [];
         const data: PlansResponse = await res.json();
-        return data.plans || [];
+        return Array.isArray(data.plans)
+            ? data.plans.filter((plan) => plan.key !== 'UNLIMITED')
+            : [];
     } catch (err) {
         console.error('Error fetching billing plans server-side:', err);
         return [];
@@ -42,7 +46,7 @@ export const metadata: Metadata = {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hiresort.ai';
 
-const pricingJsonLd = {
+const pricingJsonLd = (offers: object[]) => ({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'HireSort',
@@ -50,37 +54,8 @@ const pricingJsonLd = {
         'Agentic hiring workflow software for sourcing, AI resume screening, AI phone screening, first-round interviews, and structured shortlists.',
     brand: { '@type': 'Brand', name: 'HireSort' },
     url: `${siteUrl}/pricing`,
-    offers: [
-        {
-            '@type': 'Offer',
-            name: 'Free',
-            price: '0',
-            priceCurrency: 'USD',
-            description: 'One active role and 50 resume analysis per month.',
-        },
-        {
-            '@type': 'Offer',
-            name: 'Plus',
-            price: '49',
-            priceCurrency: 'USD',
-            description: 'Three active roles and 1,000 resume analysis per month.',
-        },
-        {
-            '@type': 'Offer',
-            name: 'Pro',
-            price: '199',
-            priceCurrency: 'USD',
-            description: 'Five active roles and 4,000 resume analysis per month.',
-        },
-        {
-            '@type': 'Offer',
-            name: 'Custom',
-            price: 'Contact us',
-            priceCurrency: 'USD',
-            description: 'Custom plans for enterprise hiring needs.',
-        },
-    ],
-};
+    offers,
+});
 
 
 export default async function PricingPage() {
@@ -88,12 +63,31 @@ export default async function PricingPage() {
     const isLoggedIn = jar.get("hs_auth")?.value === "1"
     const plan = (jar.get("hs_plan")?.value as PlanType | undefined) ?? 'FREE'
     const plans = await fetchPlans();
+    const offers = plans.flatMap((item) => {
+        const monthlyPrice = item.price_monthly_usd;
+        if (
+            item.key === 'ENTERPRISE' || item.price_label === 'Custom' ||
+            typeof monthlyPrice !== 'number' || !Number.isFinite(monthlyPrice) || monthlyPrice < 0
+        ) return [];
+
+        return [{
+            '@type': 'Offer',
+            name: item.display_name,
+            url: `${siteUrl}/pricing`,
+            price: monthlyPrice,
+            priceCurrency: 'USD',
+            description: `Monthly billing in USD. Includes ${item.credit_limit} hiring credits per month.`,
+        }];
+    });
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }}
-            />
+            {offers.length > 0 && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: jsonLdString(pricingJsonLd(offers)) }}
+                />
+            )}
+            <PricingAnswers plans={plans} />
             <Pricing isLoggedIn={isLoggedIn} plan={plan} plans={plans} />
         </>
     );

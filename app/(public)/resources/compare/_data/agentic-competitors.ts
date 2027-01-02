@@ -98,7 +98,7 @@ const makeCompetitorPage = (input: CompetitorInput): CompetitorPage => ({
       'AI first-round interviews for strong candidates',
       'Human recruiter review and approval',
       'Structured candidate data and funnel visibility',
-      '50%-90% less manual recruiting effort',
+      'Automates repetitive recruiting work',
     ],
     suitableForTitle: 'Especially suitable for',
     suitableFor: [
@@ -151,7 +151,7 @@ const makeCompetitorPage = (input: CompetitorInput): CompetitorPage => ({
       id: 'time-saved',
       question: 'How much time can HireSort save?',
       answer: [
-        'HireSort is designed to reduce manual recruiting time and effort by 50%-90% across sourcing, screening, calls, interviews, and shortlist preparation.',
+        'HireSort automates repetitive work across sourcing, screening, calls, interviews, and shortlist preparation.',
       ],
     },
   ],

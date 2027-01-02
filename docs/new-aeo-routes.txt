@@ -1,0 +1,14 @@
+/blog/ai-phone-screening-cost
+/blog/ai-vs-manual-candidate-screening
+/blog/best-ai-phone-screening-software
+/blog/heymilo-alternatives
+/blog/hirevue-alternatives
+/blog/how-accurate-is-ai-candidate-screening
+/blog/how-to-audit-ai-hiring-bias
+/blog/how-to-screen-1000-applicants
+/blog/sample-ai-phone-screen-report
+/blog/screen-candidates-across-time-zones
+/free-tools/recruitment-cost-calculator
+/product/ai-resume-screening
+/blog/page/3
+/hiring_analytics_tool/ai-screening-pilot-worksheet.csv

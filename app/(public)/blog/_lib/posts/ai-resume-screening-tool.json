@@ -1,7 +1,7 @@
 {
   "slug": "ai-resume-screening-tool",
-  "title": "What an AI Resume Screening Tool Does and When to Use One",
-  "subtitle": "A practical guide to AI resume screening tools, CV shortlisting, candidate ranking, and human-reviewed hiring workflows.",
+  "title": "How does AI resume screening work?",
+  "subtitle": "AI resume screening compares resumes with a job rubric and surfaces potential matches and gaps. Recruiters check the original evidence, resolve ambiguity, and decide who advances.",
   "description": "Learn what an AI resume screening tool does, how it ranks candidates, when to use one, and how recruiters can keep humans in control.",
   "keywords": [
     "AI resume screening tool",
@@ -16,8 +16,8 @@
     "role": "Product & Research"
   },
   "publishedAt": "2026-05-16",
-  "updatedAt": "2026-05-16",
-  "readingTime": "9 min read",
+  "updatedAt": "2027-01-02",
+  "readingTime": "4 min read",
   "coverImage": "/blog/blog1.jpeg",
   "coverAlt": "AI resume screening tool ranking candidates into a structured shortlist.",
   "category": "AI screening",
@@ -31,183 +31,132 @@
     {
       "type": "heading",
       "level": 2,
-      "text": "What Is an AI Resume Screening Tool?"
+      "text": "What does an AI resume screening tool do?"
     },
     {
       "type": "paragraph",
-      "text": "An AI resume screening tool helps recruiters evaluate resumes faster by comparing candidate profiles against a job description or screening rubric. Instead of manually opening every resume from scratch, recruiters can review ranked candidates, match scores, strengths, gaps, and evidence."
+      "text": "It parses application documents, compares them with a job-specific rubric, and surfaces evidence for recruiter review. A parser extracts information, while a screening tool uses that information to evaluate stated requirements."
     },
     {
-      "type": "paragraph",
-      "text": "The best tools do not simply search for keywords. They help recruiters understand whether a candidate appears relevant for the role and why."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "What Does an AI Resume Screening Tool Actually Do?"
-    },
-    {
-      "type": "list",
-      "items": [
-        "Parses resumes into structured candidate information.",
-        "Reads the job description or role requirements.",
-        "Creates or applies a screening rubric.",
-        "Compares each resume against the role criteria.",
-        "Ranks candidates by likely fit.",
-        "Highlights strengths, missing requirements, and possible risks.",
-        "Shows evidence from the resume so recruiters can review the score.",
-        "Helps build a shortlist for hiring manager review."
+      "type": "table",
+      "columns": [
+        "Step",
+        "What the software can do",
+        "What the reviewer checks"
+      ],
+      "rows": [
+        [
+          "Parse",
+          "Extract experience, skills, and employment information",
+          "That the original resume was read correctly"
+        ],
+        [
+          "Screen",
+          "Compare available evidence with the rubric",
+          "That each criterion is job-related and the evidence supports the result"
+        ],
+        [
+          "Shortlist",
+          "Organize candidates for review",
+          "Whether to advance, request clarification, or record an exception"
+        ]
       ]
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "AI Resume Screening vs. Keyword Matching"
+      "text": "How does rubric-based screening differ from keyword matching?"
     },
     {
       "type": "paragraph",
-      "text": "Keyword matching checks whether certain words appear in a resume. AI resume screening should go further. It should look at context, related experience, seniority, role relevance, and evidence of impact."
+      "text": "A keyword filter looks for specified terms. A rubric defines what counts as evidence, so a recruiter can recognize related experience described in different language."
     },
     {
       "type": "paragraph",
-      "text": "For example, a keyword filter might miss a candidate who has relevant cloud infrastructure experience but does not use the exact phrase from the job description. A stronger AI resume screening workflow should identify related evidence and make the match explainable."
+      "text": "For example, a support resume might mention owning a shared inbox without saying “ticket queue.” Review the example against the queue-management criterion and leave experience with a named ticketing tool unconfirmed until you can check it."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "When Should You Use an AI Resume Screening Tool?"
+      "text": "How does AI resume screening differ from an ATS?"
     },
     {
-      "type": "list",
-      "items": [
-        "You receive more resumes than recruiters can review quickly.",
-        "Hiring managers complain that shortlists are inconsistent.",
-        "Recruiters spend too much time on first-pass resume review.",
-        "You need to compare candidates against the same criteria.",
-        "You want evidence-based shortlists instead of vague impressions.",
-        "You want to keep past candidates searchable and reusable."
+      "type": "paragraph",
+      "text": "An ATS organizes applications, stages, and hiring activity. Resume screening evaluates application evidence against role criteria. Some products combine the two, so check how the screening result reaches the candidate record."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Can AI screening work with an existing ATS?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Yes. Keep the ATS as the hiring record and choose a handoff that both tools support: manual review notes, CSV import and export, or a documented integration. Verify what starts screening, where the results land, and who can move candidates between stages."
+    },
+    {
+      "type": "table",
+      "columns": ["Handoff", "What starts screening", "What returns to the ATS"],
+      "rows": [
+        ["Manual notes", "A recruiter selects candidates and starts screening", "A recruiter adds a summary, evidence, and next step to the candidate record"],
+        ["CSV transfer", "An approved candidate list is exported and imported when both tools support it", "A recruiter imports mapped fields or updates records after checking sample rows"],
+        ["Native integration", "A configured action or stage sends the candidate for screening", "Supported fields such as status, score, or report link sync according to the vendor’s documentation"]
       ]
     },
     {
-      "type": "heading",
-      "level": 2,
-      "text": "What AI Resume Screening Should Not Do"
-    },
-    {
       "type": "paragraph",
-      "text": "AI should not make final hiring decisions on its own. It should not reject candidates without review, hide scoring logic, or pretend that a resume contains the full picture of a person. The safest workflow keeps recruiters and hiring managers in control."
-    },
-    {
-      "type": "callout",
-      "title": "Human-Reviewed AI Screening Is the Safer Default",
-      "text": "Use AI to reduce repetitive first-pass work, then let humans review the evidence, calibrate the rubric, and decide who moves forward."
+      "text": "Test two approved sample records before rollout: a completed screen and an incomplete one. Check that each result returns to the right application, recruiters can still review the evidence, and stage changes follow the intended approval rules."
     },
     {
       "type": "heading",
       "level": 2,
-      "text": "How a CV Shortlisting Tool Fits Into the Workflow"
+      "text": "What should a recruiter check before using a ranked shortlist?"
     },
     {
       "type": "paragraph",
-      "text": "A CV shortlisting tool is useful when recruiters need to move from a large applicant pool to a smaller reviewable list. The tool should help identify candidates who meet the role requirements, but it should also explain why they were shortlisted."
-    },
-    {
-      "type": "paragraph",
-      "text": "The output should be a ranked shortlist, not a black-box decision. Recruiters should be able to open each candidate, review the resume evidence, and decide whether the score makes sense."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "What to Look for in AI Resume Screening Software"
-    },
-    {
-      "type": "list",
-      "items": [
-        "Rubric-based screening tied to the job description.",
-        "Explainable candidate scores with evidence.",
-        "Bulk resume upload and processing.",
-        "Editable criteria so recruiters can calibrate the screen.",
-        "Candidate ranking and shortlist review.",
-        "Resume parsing and structured candidate records.",
-        "Human override and final decision control.",
-        "Internal links between screening results, candidate records, and pipeline stages."
-      ]
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "How HireSort Approaches AI Resume Screening"
-    },
-    {
-      "type": "paragraph",
-      "text": "HireSort is built around the resume screening bottleneck. Recruiters upload resumes, define the role, review a structured rubric, and get ranked candidates with explainable scores. The goal is to help teams shortlist faster without removing human judgment."
-    },
-    {
-      "type": "paragraph",
-      "text": "HireSort also connects screening to candidate management, so resumes can become reusable candidate records instead of one-off files."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "FAQ: Is AI Resume Screening Accurate?"
-    },
-    {
-      "type": "paragraph",
-      "text": "Accuracy depends on the quality of the job criteria, resume data, and review workflow. AI screening is most useful when it is rubric-based, explainable, and reviewed by recruiters."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "FAQ: Can AI Shortlist Candidates Automatically?"
-    },
-    {
-      "type": "paragraph",
-      "text": "AI can help produce a ranked shortlist, but recruiters should review the evidence before making decisions. Human oversight is especially important for fairness, context, and final judgment."
-    },
-    {
-      "type": "heading",
-      "level": 2,
-      "text": "FAQ: What Is the Difference Between an AI Resume Screening Tool and an ATS?"
-    },
-    {
-      "type": "paragraph",
-      "text": "An ATS manages applications and hiring stages. An AI resume screening tool focuses on evaluating resumes and ranking candidates. Some teams use both together; HireSort focuses on screening-first candidate management."
+      "text": "Review borderline cases, sample lower-ranked results, and verify how the tool handles missing evidence. Measure both missed eligible candidates and incorrect recommendations against a documented recruiter reference for that role."
     },
     {
       "type": "linkList",
-      "title": "Related AI Resume Screening Resources",
+      "title": "Sources and related screening guides",
       "links": [
         {
-          "href": "/blog/resume-screening-checklist",
-          "label": "Resume Screening Checklist",
-          "description": "Use a structured checklist before applying AI ranking."
+          "href": "https://support.greenhouse.io/hc/en-us/articles/5888163696923-Set-up-an-assessment-API-integration",
+          "label": "Greenhouse assessment integration documentation"
         },
         {
-          "href": "/blog/how-to-shortlist-candidates-faster",
-          "label": "How to Shortlist Candidates Faster",
-          "description": "Create clearer candidate ranking and handoff workflows."
+          "href": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "label": "NIST AI Risk Management Framework"
+        },
+        {
+          "href": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/",
+          "label": "OPM structured evaluation guidance"
+        },
+        {
+          "href": "https://www.workable.com/workable-ai",
+          "label": "Workable screening workflow documentation"
         },
         {
           "href": "/resources/compare/ai-resume-screening-vs-ats",
-          "label": "AI Resume Screening vs ATS",
-          "description": "Compare screening software with traditional applicant tracking systems."
+          "label": "ATS versus AI resume screening"
         },
         {
           "href": "/resources/best/ai-resume-screening-software",
-          "label": "Best AI Resume Screening Software",
-          "description": "Review options for AI-assisted resume screening."
+          "label": "Compare AI resume screening software"
         },
         {
-          "href": "/product/recruitment-software",
-          "label": "AI Recruitment Software",
-          "description": "See how HireSort connects screening and candidate management."
+          "href": "/product/ai-resume-screening",
+          "label": "HireSort AI Resume Screening"
+        },
+        {
+          "href": "/blog/how-accurate-is-ai-candidate-screening",
+          "label": "How to measure screening accuracy"
+        },
+        {
+          "href": "/blog/how-to-audit-ai-hiring-bias",
+          "label": "How to prepare for a screening bias audit"
         }
       ]
-    },
-    {
-      "type": "callout",
-      "title": "Want to Try AI Resume Screening?",
-      "text": "HireSort helps teams screen resumes in bulk, rank candidates with explainable AI scores, and build shortlists that hiring managers can review with confidence."
     }
-  ]
+  ],
+  "showProductLinks": false
 }

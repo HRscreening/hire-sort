@@ -1,3 +1,5 @@
+import { PHONE_SCREEN_CREDITS } from '@/lib/credit-rates';
+
 export type Cta = { label: string; href: string; context: string };
 
 export type FaqItem = {
@@ -70,6 +72,9 @@ export type HiringGuidePage = {
   toolLinks: Cta[];
   relatedResources: { href: string; label: string; description: string }[];
   faqs: FaqItem[];
+  buyerExample?: {
+    questions: (FaqItem & { links?: { href: string; label: string }[] })[];
+  };
 };
 
 const appUrl = process.env.NEXT_PUBLIC_MAIN_APP_URL || 'https://app.hiresort.ai';
@@ -2549,16 +2554,126 @@ export const aiRecruitingAgentsVsAts = createAeoHiringGuide({
     'AI recruiting agents complete recruiting tasks. An ATS organizes applicants, stages, notes, and hiring activity. Many teams need both working together.',
 });
 
-export const howAiPhoneScreeningWorks = createAeoHiringGuide({
-  slug: 'how-ai-phone-screening-works',
-  topic: 'AI Phone Screening',
-  title: 'How AI Phone Screening Works',
-  description:
-    'AI phone screening calls qualified candidates, asks preliminary fit questions, captures answers, and creates structured recruiter notes.',
-  keywords: ['how AI phone screening works', 'AI phone screening', 'AI screening phone calls', 'automated phone screening'],
-  whatTheyDo:
-    'AI phone screening calls candidates after resume screening, checks fit and availability, and turns answers into structured notes for recruiter review.',
-});
+export const howAiPhoneScreeningWorks: HiringGuidePage = {
+  ...createAeoHiringGuide({
+    slug: 'how-ai-phone-screening-works',
+    topic: 'AI Phone Screening',
+    title: 'What is AI phone screening, and how does it work?',
+    description:
+      'Learn how AI phone screening works, how to estimate cost per completed screen, and how recruiters review calls across time zones.',
+    keywords: ['how AI phone screening works', 'AI phone screening', 'AI screening phone calls', 'automated phone screening'],
+    whatTheyDo:
+      'AI phone screening is an early-stage call where software asks job-related questions about fit and availability and records the answers for a recruiter to review.',
+  }),
+  updatedAt: '2027-01-02',
+  buyerExample: {
+    questions: [
+      {
+        id: 'compare-phone-screening-tools',
+        question: 'What AI phone screening tools should a lean team compare for 100 candidates a month?',
+        answer: [
+          'Compare HireSort for a resume-to-phone-screen workflow, HeyMilo for phone and browser-based voice interviews, and Peoplebox Nova for phone screening within a broader recruiting platform. Ask each vendor to price the same 100-candidate month, including the plan minimum, expected retries, and any ATS integration costs.',
+          'Run the same role and questions in each demo. Check how candidates reschedule, what the recruiter sees when a call is incomplete, and how much work it takes to hand off a reviewed shortlist.',
+        ],
+        links: [
+          { href: '/product/ai-phone-screening', label: 'HireSort AI Phone Screening' },
+          { href: 'https://www.heymilo.ai/product-feature/ai-phone-interview', label: 'HeyMilo AI Phone Interview' },
+          { href: 'https://www.peoplebox.ai/', label: 'Peoplebox Nova phone interviews' },
+          { href: '/blog/best-ai-phone-screening-software', label: 'Compare phone screening tools side by side' },
+        ],
+      },
+      {
+        id: 'cost-per-completed-screen',
+        question: 'How do you estimate the cost per completed AI phone screen?',
+        answer: [
+          'Divide the cost of all billable activity, including any charged missed calls and retries, by the number of completed screens. Ask the vendor what counts as a billable attempt and keep attempts and completions as separate totals.',
+          `HireSort publishes a rate of ${PHONE_SCREEN_CREDITS} credits per phone screen. In a hypothetical batch with 40 charged attempts and 30 completions, that rate gives ${40 * PHONE_SCREEN_CREDITS} credits in total, or ${40 * PHONE_SCREEN_CREDITS / 30} credits per completed screen. To estimate the share of a subscription used, multiply those credits by the plan price divided by the credits included for the same billing period.`,
+        ],
+        links: [
+          { href: '/pricing#rate', label: 'Current HireSort credit rates' },
+          { href: '/blog/ai-phone-screening-cost', label: 'Compare pricing models and estimate a screening budget' },
+        ],
+      },
+      {
+        id: 'phone-screening-across-time-zones',
+        question: 'How can an agency screen candidates across time zones and keep recruiters in control?',
+        answer: [
+          'Confirm each candidate’s time zone and availability, schedule calls within suitable local hours, and give the recruiter a queue for reschedules, missed calls, and unclear answers. Recheck calling windows when daylight saving time changes and offer a recruiter-led alternative when needed.',
+          'Use the same role criteria for every completed call. Have a recruiter review the evidence and decide who advances. Track incomplete calls separately so a scheduling issue does not become a fit decision.',
+        ],
+        links: [
+          { href: '/use-cases/high-volume-hiring', label: 'Worked high-volume hiring funnel' },
+          { href: '/blog/screen-candidates-across-time-zones', label: 'Plan calls across time zones' },
+          { href: 'https://www.iana.org/time-zones', label: 'IANA time-zone and daylight-saving reference' },
+        ],
+      },
+      {
+        id: 'phone-screening-scoring-evidence',
+        question: 'What scoring evidence should you ask for when preparing for a bias audit?',
+        answer: [
+          'Ask the vendor to show the rubric used for a sample call, which candidate answers supported each score, and how reviewers can document corrections or overrides. Check what records you can export, including the rubric version, screening outcomes, and stage-by-stage counts.',
+          'Document what the tool evaluates, who reviews its output, and how candidates can request an alternative screening format. Use the official guidance below to check what applies to your workflow.',
+        ],
+        links: [
+          { href: '/blog/how-to-audit-ai-hiring-bias', label: 'Bias audit preparation guide' },
+          { href: '/blog/sample-ai-phone-screen-report', label: 'Annotated sample phone-screen report' },
+          { href: 'https://www.ada.gov/resources/ai-guidance/', label: 'U.S. Department of Justice guidance on AI and disability in hiring' },
+          { href: 'https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page', label: 'NYC guidance on automated employment decision tools' },
+        ],
+      },
+      {
+        id: 'missed-ai-screening-call',
+        question: 'What happens if a candidate misses an AI screening call?',
+        answer: [
+          'Record the call as missed and give the candidate a way to reschedule or contact a recruiter. Keep voicemail, dropped calls, and completed screens separate so an incomplete attempt does not count as a hiring outcome.',
+          'For voicemail, use your approved message and follow-up channel. For a dropped call, flag the missing answers and arrange a retry or recruiter-led follow-up. Before launch, confirm who can retry a call and which attempts are billable.',
+          'Example follow-up: We missed you for the initial screen for [role]. Reply with a convenient time and your time zone. If you need another screening format, contact [recruiter contact].',
+        ],
+        links: [
+          { href: '/blog/screen-candidates-across-time-zones', label: 'Calling, voicemail, and rescheduling checklist' },
+          { href: '/blog/ai-phone-screening-cost', label: 'How billable retries affect screening costs' },
+          { href: 'https://www.ada.gov/resources/ai-guidance/', label: 'U.S. Department of Justice guidance on accessible screening' },
+        ],
+      },
+      {
+        id: 'automate-screening-calls',
+        question: 'How can recruiters automate screening calls?',
+        answer: [
+          'Choose the candidates who should receive a call, define job-related questions and completion criteria, and route completed calls to a recruiter. Create a separate queue for missed calls, reschedules, accommodations, and answers that need clarification.',
+          'For example, a recruiter screening for a support role can ask every candidate about shift availability and queue ownership, then review the responses before approving a shortlist.',
+        ],
+        links: [{ href: 'https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/', label: 'OPM guidance on structured interviews' }],
+      },
+      {
+        id: 'phone-screening-benefits',
+        question: 'When is AI phone screening useful?',
+        answer: [
+          'It can handle repeatable early-stage questions and give recruiters a consistent set of notes to review. It is most useful when the questions, acceptable answers, and ownership of follow-up are already clear.',
+        ],
+        links: [{ href: '/blog/ai-vs-manual-candidate-screening', label: 'Compare AI-assisted and recruiter-led screening' }],
+      },
+      {
+        id: 'phone-screening-limitations',
+        question: 'What are the limitations of AI phone screening?',
+        answer: [
+          'A call can fail to connect, capture an incomplete answer, or miss context that a recruiter would probe. Offer an accessible alternative and have recruiters review ambiguous answers before using them in a decision.',
+        ],
+        links: [
+          { href: 'https://www.ada.gov/resources/ai-guidance/', label: 'U.S. Department of Justice guidance on accessible AI hiring' },
+          { href: '/blog/ai-vs-manual-candidate-screening', label: 'When to use recruiter-led screening' },
+        ],
+      },
+      {
+        id: 'phone-screening-accuracy',
+        question: 'How accurate are AI phone interviews?',
+        answer: [
+          'Accuracy depends on what you measure. Test whether the transcript captures the answer, whether the score reflects the role criteria, and whether the recommendation agrees with trained reviewers. Report these results separately for the role and sample you tested.',
+        ],
+        links: [{ href: '/blog/how-accurate-is-ai-candidate-screening', label: 'Build a candidate screening accuracy test' }],
+      },
+    ],
+  },
+};
 
 const PAGES: Record<string, HiringGuidePage> = {
   [softwareEngineer.slug]: softwareEngineer,

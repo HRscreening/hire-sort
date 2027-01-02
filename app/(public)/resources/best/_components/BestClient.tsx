@@ -237,6 +237,7 @@ const BestClient = ({ data }: Props) => {
             <h2 className="text-[clamp(24px,3.2vw,32px)] font-extrabold leading-[1.2] tracking-[-0.6px] text-charcoal">
               {data.toolsTable.heading}
             </h2>
+            {data.toolsTable.intro && <p className="mt-3 leading-relaxed text-charcoal-lt">{data.toolsTable.intro}</p>}
           </motion.div>
 
           <motion.div
@@ -359,6 +360,7 @@ const BestClient = ({ data }: Props) => {
               <h2 className="text-[clamp(24px,3.2vw,32px)] font-extrabold leading-[1.2] tracking-[-0.6px] text-charcoal">
                 {data.framework.heading}
               </h2>
+              {data.framework.intro && <p className="mt-3 leading-relaxed text-charcoal-lt">{data.framework.intro}</p>}
             </motion.div>
 
             <motion.div

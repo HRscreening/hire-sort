@@ -5,7 +5,7 @@ export const aiResumeScreeningVsAts: CompetitorPage = {
   slug: 'ai-resume-screening-vs-ats',
   competitor: 'Traditional ATS',
   publishedAt: '2026-05-08',
-  updatedAt: '2026-05-17',
+  updatedAt: '2027-01-02',
 
   meta: {
     title: 'AI Resume Screening vs ATS: What Is the Difference? | HireSort',
@@ -253,6 +253,9 @@ export const aiResumeScreeningVsAts: CompetitorPage = {
   ],
 
   internalLinks: [
+    { href: '/blog/ai-resume-screening-tool', label: 'Compare manual, CSV, and native ATS handoffs' },
+    { href: '/product/ai-resume-screening', label: 'See the HireSort resume screening workflow' },
+    { href: '/blog/how-accurate-is-ai-candidate-screening', label: 'Evaluate screening accuracy for your role' },
     { href: '/blog/ai-resume-screening-tool', label: 'AI Resume Screening Tool' },
     { href: '/blog/resume-screening-checklist', label: 'Resume Screening Checklist' },
     { href: '/blog/how-to-shortlist-candidates-faster', label: 'How to Shortlist Candidates Faster' },

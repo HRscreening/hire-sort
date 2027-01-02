@@ -28,6 +28,7 @@ export const blogBlockSchema = z.discriminatedUnion('type', [
           href: z.string().min(1),
           label: z.string().min(1),
           description: z.string().optional(),
+          download: z.boolean().optional(),
         }),
       )
       .min(1),
@@ -61,6 +62,7 @@ export const blogPostInputSchema = z.object({
   publishedAt: isoDate,
   updatedAt: isoDate.optional(),
   readingTime: z.string().min(1),
+  showProductLinks: z.boolean().default(true),
   coverImage: z.string().min(1).nullable().default(null),
   coverAlt: z.string().optional().default(''),
   category: z.string().optional().default(''),

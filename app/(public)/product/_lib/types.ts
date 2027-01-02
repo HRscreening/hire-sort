@@ -162,6 +162,7 @@ export type ProductPage = {
   heroIcon?: IconName;
   publishedAt: string;
   updatedAt: string;
+  author?: string;
 
   meta: {
     title: string;

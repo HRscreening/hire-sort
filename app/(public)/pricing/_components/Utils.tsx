@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { PHONE_SCREEN_CREDITS } from '@/lib/credit-rates';
 import {
     Dialog,
     DialogContent,
@@ -23,8 +24,8 @@ const CREDIT_RATES = [
     },
     {
         name: "Run a Phone Screen",
-        credits: "12 credits",
-        unit: "per interview",
+        credits: `${PHONE_SCREEN_CREDITS} credits`,
+        unit: "per phone screen",
     },
     {
         name: "Run an AI Interview",

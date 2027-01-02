@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import ContentByline from '@/components/layout/ContentByline';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
@@ -165,27 +166,28 @@ const HiringGuideClient = ({ data }: Props) => {
 
   return (
     <>
-      <GuideSideRail data={data} activeSection={activeSection} onNavigate={handleSectionJump} />
-      <div className="xl:pl-[240px]">
+      {!data.buyerExample && <GuideSideRail data={data} activeSection={activeSection} onNavigate={handleSectionJump} />}
+      <div className={data.buyerExample ? undefined : 'xl:pl-[240px]'}>
       <PageHero
         icon={<ClipboardCheck size={13} strokeWidth={2.5} />}
-        eyebrow="Role hiring guide"
+        eyebrow={data.buyerExample ? 'Hiring guide' : 'Role hiring guide'}
         title={
-          <>
+          data.buyerExample ? data.meta.title : <>
             {data.role} hiring guide:{' '}
             <span className="text-accent">screen, interview, score</span>
           </>
         }
         lead={data.summary.whatTheyDo}
       >
+        {data.buyerExample && <div className="mb-5"><ContentByline updatedAt={data.updatedAt} /></div>}
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
+          {!data.buyerExample && <a
             href="#screening-checklist"
             className="inline-flex items-center justify-center gap-2 rounded-md border border-copper bg-copper px-7 py-3.5 text-[14.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-copper-dark"
           >
             Start with checklist
             <ArrowRight size={15} strokeWidth={2.5} />
-          </a>
+          </a>}
           <button
             type="button"
             onClick={handlePrint}
@@ -197,8 +199,31 @@ const HiringGuideClient = ({ data }: Props) => {
         </div>
       </PageHero>
 
-      <GuideMobileNav data={data} activeSection={activeSection} onNavigate={handleSectionJump} />
+      {!data.buyerExample && <GuideMobileNav data={data} activeSection={activeSection} onNavigate={handleSectionJump} />}
 
+      {data.buyerExample && (
+        <div className={sectionShell}>
+          <div className="max-w-250 space-y-8">
+            {data.buyerExample.questions.map(({ id, question, answer, links }) => (
+              <section key={id} aria-labelledby={id}>
+                <h2 id={id} className={`scroll-mt-28 ${sectionTitle}`}>{question}</h2>
+                <div className="mt-2 space-y-3 text-[15.5px] leading-[1.75] text-charcoal-lt">
+                  {answer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+                {links && (
+                  <ul className="mt-3 space-y-2 text-sm">
+                    {links.map(({ href, label }) => (
+                      <li key={href}><Link href={href} className="text-copper-dark underline">{label}</Link></li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {!data.buyerExample && <>
       <section id="quick-summary" className={`scroll-mt-28 bg-ivory-light ${sectionShell}`}>
         <CopyActionBar data={data} copiedAsset={copiedAsset} onCopy={handleCopy} />
         <motion.div
@@ -552,6 +577,7 @@ const HiringGuideClient = ({ data }: Props) => {
           </a>
         </div>
       </section>
+      </>}
       </div>
     </>
   );
@@ -629,10 +655,12 @@ const buildPrintGuideHtml = (data: HiringGuidePage) => {
     )
     .join('');
 
+  const buyerExample = data.buyerExample;
+
   return `<!doctype html>
     <html>
       <head>
-        <title>${escapeHtml(data.role)} Hiring Guide</title>
+        <title>${escapeHtml(data.buyerExample ? data.meta.title : `${data.role} Hiring Guide`)}</title>
         <meta charset="utf-8" />
         <style>
           @page { margin: 18mm; }
@@ -660,10 +688,17 @@ const buildPrintGuideHtml = (data: HiringGuidePage) => {
         </style>
       </head>
       <body>
-        <div class="eyebrow">HireSort role hiring guide</div>
-        <h1>${escapeHtml(data.role)} Hiring Guide</h1>
-        <p class="muted">${escapeHtml(data.meta.description)}</p>
+        <div class="eyebrow">HireSort hiring guide</div>
+        <h1>${escapeHtml(buyerExample ? data.meta.title : `${data.role} Hiring Guide`)}</h1>
+        <p class="muted">${escapeHtml(buyerExample ? data.summary.whatTheyDo : data.meta.description)}</p>
 
+        ${buyerExample ? `
+          ${buyerExample.questions.map(({ question, answer, links }) => `
+            <h2>${escapeHtml(question)}</h2>
+            ${answer.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+            ${links ? listHtml(links.map(({ href, label }) => `${label} (${new URL(href, 'https://hiresort.ai').href})`)) : ''}
+          `).join('')}
+        ` : `
         <h2>Quick hiring summary</h2>
         <p>${escapeHtml(data.summary.whatTheyDo)}</p>
         <p>${escapeHtml(data.summary.whenToHire)}</p>
@@ -722,6 +757,7 @@ const buildPrintGuideHtml = (data: HiringGuidePage) => {
         ${listHtml(data.outcomes.sixty)}
         <h3>90 days</h3>
         ${listHtml(data.outcomes.ninety)}
+        `}
 
         <div class="footer">
           Last reviewed: ${escapeHtml(data.updatedAt)} · Generated from HireSort hiring guides · hiresort.ai

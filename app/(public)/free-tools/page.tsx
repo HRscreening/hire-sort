@@ -72,6 +72,7 @@ const ICONS: Record<string, ReactNode> = {
 
 /** Links out to other sections of the site (others ← from here). */
 const EXPLORE_MORE: { href: string; label: string; description: string }[] = [
+  { href: '/free-tools/recruitment-cost-calculator', label: 'Recruitment cost calculator', description: 'Estimate total campaign cost, cost per completed screen, and cost per hire.' },
   { href: '/resources/screening-rubrics', label: 'Screening rubrics', description: 'Weighted, role-specific criteria you can copy and score against.' },
   { href: '/resources/scorecards', label: 'Interview scorecards', description: 'Turn interviewer notes into structured, comparable signals.' },
   { href: '/resources/interview-questions', label: 'Interview questions', description: 'Structured question banks by role and competency.' },

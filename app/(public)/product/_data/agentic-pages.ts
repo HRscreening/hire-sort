@@ -12,6 +12,10 @@ type AgenticProductInput = {
   focus: string;
   steps: { n: string; title: string; body: string }[];
   features: { title: string; body: string }[];
+  additionalSections?: ProductPage['sections'];
+  relatedLinks?: ProductPage['internalLinks'];
+  updatedAt?: string;
+  author?: string;
 };
 
 const workflow = [
@@ -61,7 +65,7 @@ const productFaqs: Record<string, ProductPage['faqs']> = {
       id: 'time-saved',
       question: 'How much time can HireSort save?',
       answer: [
-        'HireSort is designed to reduce manual recruiting time and effort by 50%-90% by automating repetitive work across sourcing, screening, calls, interviews, and shortlist preparation.',
+        'HireSort automates repetitive work across sourcing, screening, calls, interviews, and shortlist preparation.',
       ],
     },
   ],
@@ -205,7 +209,8 @@ const makeAgenticProduct = (input: AgenticProductInput): ProductPage => ({
   product: input.product,
   heroIcon: 'workflow',
   publishedAt: '2026-08-26',
-  updatedAt: '2026-08-26',
+  updatedAt: input.updatedAt ?? '2026-08-26',
+  author: input.author,
   meta: {
     title: `${input.product} | HireSort`,
     description: input.description,
@@ -224,7 +229,7 @@ const makeAgenticProduct = (input: AgenticProductInput): ProductPage => ({
     primary: { label: 'Automate hiring', href: redirectURL },
     secondary: { label: 'See workflow', href: '#how-it-works' },
     supporting:
-      'Built for lean teams, recruitment agencies, and high-volume hiring teams that want 50%-90% less manual recruiting effort.',
+      'Built for lean teams, recruitment agencies, and high-volume hiring teams that want to automate repetitive recruiting work.',
   },
   sections: [
     {
@@ -235,6 +240,7 @@ const makeAgenticProduct = (input: AgenticProductInput): ProductPage => ({
         'Enter the role, location, budget, and must-haves. HireSort turns that into a structured recruiting workflow.',
       steps: input.steps,
     },
+    ...(input.additionalSections ?? []),
     {
       type: 'features',
       eyebrow: 'What you get',
@@ -315,6 +321,7 @@ const makeAgenticProduct = (input: AgenticProductInput): ProductPage => ({
   },
   faqs: getProductFaqs(input.slug),
   internalLinks: [
+    ...(input.relatedLinks ?? []),
     { href: '/product/recruitment-software', label: 'AI Recruitment Software' },
     { href: '/product/agentic-sourcing', label: 'Agentic Sourcing' },
     { href: '/product/automated-screening-and-interviews', label: 'Automated Screening and Interviews' },
@@ -356,7 +363,7 @@ export const agenticHiringPlatform = makeAgenticProduct({
     { title: 'Recruiter-in-the-loop control', body: 'Review and approve AI agent work before candidates move forward.' },
     { title: 'Done-for-you option', body: 'Let HireSort recruiters run the platform and deliver best-fit shortlists.' },
     { title: 'Structured hiring data', body: 'Keep criteria, stages, TAT, notes, and assessments organized.' },
-    { title: 'Faster shortlists', body: 'Reduce manual hiring effort by 50%-90% across repetitive recruiting work.' },
+    { title: 'Faster shortlists', body: 'Bring screening evidence, call notes, and interview results into one shortlist for recruiter review.' },
     { title: 'Clear candidate evidence', body: 'Show why candidates moved forward with resume and interview notes.' },
   ],
 });
@@ -429,10 +436,12 @@ export const automatedScreeningAndInterviews = makeAgenticProduct({
 
 export const aiPhoneScreening = makeAgenticProduct({
   slug: 'ai-phone-screening',
+  updatedAt: '2027-01-02',
+  author: 'HireSort Team',
   product: 'AI Phone Screening',
   eyebrow: 'AI phone screening',
-  titlePrefix: 'AI phone screening for ',
-  titleAccent: 'qualified candidates.',
+  titlePrefix: 'How does HireSort ',
+  titleAccent: 'screen candidates by phone?',
   description:
     'HireSort calls candidates who pass resume screening, asks preliminary questions, and turns calls into structured recruiter notes.',
   keywords: [
@@ -445,10 +454,27 @@ export const aiPhoneScreening = makeAgenticProduct({
   focus: 'Call qualified candidates before recruiters spend hours on screens.',
   steps: [
     { n: '01', title: 'Start with resume fit', body: 'Only suitable candidates from resume screening move to phone screening.' },
-    { n: '02', title: 'Ask key questions', body: 'The call checks fit, interest, location, notice period, and compensation alignment.' },
-    { n: '03', title: 'Capture notes', body: 'Answers are converted into structured screening notes.' },
+    { n: '02', title: 'Set up and schedule the call', body: 'Configure the questions and calling window. Ask about role fit, interest, location, notice period, and compensation expectations.' },
+    { n: '03', title: 'Capture notes', body: 'Completed calls produce structured answers for recruiter review. Review incomplete or ambiguous answers before deciding who moves forward.' },
     { n: '04', title: 'Score the screen', body: 'Recruiters can see who performed well and why.' },
     { n: '05', title: 'Move strong fits', body: 'Candidates who pass can move to a deeper first-round interview.' },
+  ],
+  additionalSections: [
+    {
+      type: 'paragraph',
+      title: 'How can I confirm calling coverage and screening languages?',
+      body: [
+        'Share the destination countries, phone-number types, and interview languages you need with HireSort before inviting candidates. Confirm the coverage for your rollout and test each required combination with an approved test number.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      title: 'What happens to candidate data after a phone screen?',
+      body: [
+        'HireSort turns candidate answers into structured notes for recruiter review. Candidate-data retention follows customer instructions, account settings, contractual terms, and backup cycles.',
+        'For your account, confirm whether recordings or transcripts are retained, who can access them, and how deletion requests are handled. Candidates can consult the privacy policy and contact the recruiting organization or HireSort privacy support.',
+      ],
+    },
   ],
   features: [
     { title: 'Preliminary screening calls', body: 'Handle first-pass calls without blocking recruiter calendars.' },
@@ -456,7 +482,16 @@ export const aiPhoneScreening = makeAgenticProduct({
     { title: 'Fit and availability checks', body: 'Confirm basics before deeper interviews.' },
     { title: 'Consistent questions', body: 'Ask each candidate the same core questions for a role.' },
     { title: 'Recruiter review', body: 'Let recruiters approve who advances after the call.' },
-    { title: 'Faster turnaround', body: 'Move qualified candidates forward in hours or days, not weeks.' },
+    { title: 'Calling windows', body: 'Schedule calls within a configured time window and time zone.' },
+  ],
+  relatedLinks: [
+    { href: '/resources/hiring-guides/how-ai-phone-screening-works', label: 'AI phone screening workflow and cost example' },
+    { href: '/blog/best-ai-phone-screening-software', label: 'Compare AI phone screening tools' },
+    { href: '/blog/ai-phone-screening-cost', label: 'Estimate the cost of phone screening' },
+    { href: '/blog/sample-ai-phone-screen-report', label: 'See an illustrative phone-screen report' },
+    { href: '/privacy#data-retention', label: 'Candidate data retention policy' },
+    { href: '/privacy#your-rights', label: 'Access and deletion requests' },
+    { href: '/contact', label: 'Confirm calling coverage and language options' },
   ],
 });
 

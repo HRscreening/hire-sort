@@ -174,7 +174,7 @@ const makeBestPage = (input: BestInput): BestPage => ({
     {
       id: 'save-time',
       question: 'How much time can AI recruiting tools save?',
-      answer: ['HireSort is designed to cut manual recruiting time and effort by 50%-90%, especially for repeatable sourcing, screening, calls, interviews, and shortlist preparation.'],
+      answer: ['HireSort automates repeatable sourcing, screening, calls, interviews, and shortlist preparation.'],
     },
     {
       id: 'structured-data',

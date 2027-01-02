@@ -195,23 +195,6 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* Floating bottom-left: stat */}
-      <motion.div
-        variants={floatEnter(-24, 24, 0.4)}
-        className="pointer-events-none absolute left-5 top-78 z-2 hidden xl:block"
-      >
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 1.1 }}
-          whileHover={{ scale: 1.06 }}
-        >
-          <div className="pointer-events-auto rounded-md border border-line-soft bg-white px-[18px] py-3.5 text-left shadow-md">
-            <div className="font-mono text-2xl font-extrabold leading-none text-charcoal">50-90%</div>
-            <div className="mt-0.5 text-[11px] text-charcoal-lt">Less manual effort</div>
-          </div>
-        </motion.div>
-      </motion.div>
-
       {/* Floating bottom-right: notification */}
       <motion.div
         variants={floatEnter(24, 24, 0.45)}
@@ -244,7 +227,7 @@ const Hero = () => {
       </h1>
 
       <p className="relative z-3 mx-auto mb-12 max-w-130 text-[clamp(16px,2vw,19px)] leading-[1.6] text-charcoal-lt">
-        HireSort creates JDs, posts jobs, sources candidates, screens resumes, runs phone screens, conducts first-round interviews, and delivers structured shortlists with 50%-90% less manual recruiting effort.
+        HireSort creates JDs, posts jobs, sources candidates, screens resumes, runs phone screens, conducts first-round interviews, and delivers structured shortlists for recruiter review.
       </p>
 
       <div className="relative z-3 mt-9 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center">

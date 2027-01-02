@@ -1,0 +1,126 @@
+{
+  "slug": "how-accurate-is-ai-candidate-screening",
+  "title": "How accurate is AI candidate screening?",
+  "subtitle": "There is no single accuracy figure across tools, roles, or tasks. Measure the exact output you use, such as resume-field extraction, evidence matching, or recommendations to advance, against a documented reference for your role.",
+  "description": "There is no single accuracy figure across tools, roles, or tasks. Measure the exact output you use, such as resume-field extraction, evidence matching, or recommendations to advance, against a documented reference for your role.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2027-01-02",
+  "readingTime": "5 min read",
+  "showProductLinks": false,
+  "category": "AI hiring oversight",
+  "tags": [
+    "AI hiring oversight"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What should you measure before trusting a recommendation?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check extraction separately from scoring. Compare the tool against adjudicated reviewer labels for the same job criteria, and record where the reviewers themselves disagree."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Measure",
+        "What it tells you"
+      ],
+      "rows": [
+        [
+          "Field extraction accuracy",
+          "How often values match the original resume or transcript"
+        ],
+        [
+          "Precision among recommended candidates",
+          "How many recommendations matched the agreed reference"
+        ],
+        [
+          "Recall of eligible candidates",
+          "How many reference-eligible candidates the tool surfaced"
+        ],
+        [
+          "Reviewer disagreement",
+          "Which criteria may need clearer scoring guidance"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What can a small screening pilot tell you?"
+    },
+    {
+      "type": "paragraph",
+      "text": "It can uncover specific failure modes. In a hypothetical 40-resume sample, reviewers identify 10 eligible candidates, and the tool recommends 12, including 8 of those 10. Precision is 8 out of 12 and recall is 8 out of 10."
+    },
+    {
+      "type": "paragraph",
+      "text": "Inspect the two missed candidates and the four extra recommendations against the original evidence. These example results are arithmetic, and the sample size and role limit what you could conclude about wider performance."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do you pilot AI screening on one role?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Choose one role and lock the rubric before testing. Have recruiters assess the same sample without seeing the tool’s recommendation, resolve disagreements against the rubric, and record the pilot’s dates and decision criteria."
+    },
+    {
+      "type": "paragraph",
+      "text": "Download the pilot worksheet below and open it in Excel or Sheets. Enter aggregate counts for the same pilot. Leave unknown values blank, record actual zeros, and format rate cells as percentages. The worksheet calculates rates once the required counts are present."
+    },
+    {
+      "type": "table",
+      "columns": ["Measure", "Calculation"],
+      "rows": [
+        ["Completion rate", "Unique candidates who completed a screen divided by unique candidates invited"],
+        ["Reviewer agreement", "Matching advance or follow-up decisions divided by the number of cases with both decisions"],
+        ["Missed eligible candidates", "Eligible candidates missed by the tool divided by all eligible candidates in the paired sample"],
+        ["Review time", "Recruiter review minutes divided by the number of paired cases reviewed"],
+        ["Cost per completed screen", "Allocated screening spend, including billable retries, divided by completed screens"]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, if a hypothetical pilot has 20 invited candidates and 15 completions, the completion rate is 75%. If only 12 cases have both a tool and recruiter decision, use 12 as the agreement denominator. Record why the other three completions were excluded."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "Download the AI screening pilot worksheet (CSV)",
+          "href": "/hiring_analytics_tool/ai-screening-pilot-worksheet.csv",
+          "download": true
+        },
+        {
+          "label": "Sample AI phone-screen report",
+          "href": "/blog/sample-ai-phone-screen-report"
+        },
+        {
+          "label": "NIST AI Risk Management Framework",
+          "href": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "label": "OPM structured interview guidance",
+          "href": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/"
+        },
+        {
+          "label": "AI resume screening workflow",
+          "href": "/blog/ai-resume-screening-tool"
+        },
+        {
+          "label": "Auditing AI hiring bias",
+          "href": "/blog/how-to-audit-ai-hiring-bias"
+        }
+      ]
+    }
+  ]
+}

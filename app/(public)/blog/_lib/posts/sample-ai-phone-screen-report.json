@@ -1,0 +1,95 @@
+{
+  "slug": "sample-ai-phone-screen-report",
+  "title": "What does an AI phone-screen report look like?",
+  "subtitle": "A useful report shows the question, the candidate’s answer, the scoring criterion, and the recruiter’s next step. It makes missing or uncertain evidence easy to spot.",
+  "description": "Review a fictional AI phone-screen report with answer excerpts, scoring criteria, reviewer notes, and an example follow-up.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2027-01-02",
+  "updatedAt": "2027-01-02",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "AI phone screening",
+  "tags": [
+    "AI phone screening",
+    "Sample report",
+    "Recruiter review"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What would a recruiter see after a completed call?"
+    },
+    {
+      "type": "paragraph",
+      "text": "This fictional customer support example shows how a completed call can still leave a role requirement unconfirmed. The example illustrates a review format and uses invented responses."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Question",
+        "Candidate answer excerpt",
+        "Criterion and finding",
+        "Recruiter action"
+      ],
+      "rows": [
+        [
+          "How did you prioritize a shared support queue?",
+          "I handled urgent account lockouts first, then worked through the oldest open tickets.",
+          "Queue triage: 3 of 3. The answer describes an urgency rule and how the remaining work was ordered.",
+          "Carry this finding into the interview notes."
+        ],
+        [
+          "What ticketing system did you use, and what did you do in it?",
+          "We used a ticketing tool, and I handled escalations in it.",
+          "Hands-on ticketing experience: needs clarification. The response does not name the tool or describe an action in enough detail.",
+          "Ask which tool they used and how they assigned, tagged, or escalated a ticket."
+        ],
+        [
+          "Can you work the advertised 9 a.m. to 5 p.m. schedule in the role’s local time zone?",
+          "Yes, those hours work for me.",
+          "Advertised schedule: confirmed by the candidate.",
+          "Record the answer as self-reported availability."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Example rubric for queue triage: 1 means the candidate gives no prioritization method, 2 means they name a method without describing how they apply it, and 3 means they explain an actionable rule and how they handle the remaining work."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What should the recruiter do when an answer is unclear?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mark the requirement as needing clarification and record a specific follow-up. In this example, the call is complete and the recruiter’s decision is to follow up on ticketing experience before advancing the candidate."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "OPM structured interview example and rating scale",
+          "href": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/examples/structured-interview-example.pdf"
+        },
+        {
+          "label": "How AI phone screening works",
+          "href": "/resources/hiring-guides/how-ai-phone-screening-works"
+        },
+        {
+          "label": "How to pilot AI candidate screening",
+          "href": "/blog/how-accurate-is-ai-candidate-screening"
+        },
+        {
+          "label": "HireSort phone screening workflow",
+          "href": "/product/ai-phone-screening"
+        }
+      ]
+    }
+  ]
+}

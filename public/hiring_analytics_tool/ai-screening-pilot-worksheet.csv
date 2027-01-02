@@ -1,0 +1,21 @@
+AI screening pilot worksheet,Value,How to fill this in
+Role and rubric version,,Use the same criteria for software and reviewer assessments.
+Pilot dates and owner,,Record the observation window and who resolves disagreements.
+Scope and decision rule,,Record the sample selection and the outcome the tool recommends.
+Minimum targets and stop conditions,,Set thresholds before reviewing results.
+Candidates invited,,Count unique candidates invited during this pilot.
+Completed screens,,Count unique candidates who completed a screen.
+Cases independently reviewed,,Count cases with both a tool recommendation and an independent recruiter decision.
+Tool and reviewer agreements,,Count matches among those independently reviewed cases.
+Candidates eligible by reviewer reference,,Use only the paired cases with an agreed reviewer decision.
+Eligible candidates missed by tool,,Count eligible candidates the tool did not recommend among those paired cases.
+Total recruiter review minutes,,Use minutes spent reviewing the paired cases.
+Screening costs in one currency,,Include allocated platform fees and all billable attempts. Record the currency and cost scope.
+Currency,,Use the same currency for all pilot costs.
+Completion rate,"=IF(OR(COUNT(B6:B7)<2,B6<=0,B7<0,B7>B6),"""",B7/B6)",Completed screens divided by candidates invited. Format the value as a percentage.
+Reviewer agreement rate,"=IF(OR(COUNT(B8:B9)<2,B8<=0,B9<0,B9>B8),"""",B9/B8)",Agreements divided by independently reviewed cases. Format as a percentage.
+Missed eligible candidate rate,"=IF(OR(COUNT(B10:B11)<2,B10<=0,B11<0,B11>B10),"""",B11/B10)",Missed eligible candidates divided by eligible paired cases. Format as a percentage.
+Review minutes per paired case,"=IF(OR(COUNT(B8,B12)<2,B8<=0,B12<0),"""",B12/B8)",Recruiter review minutes divided by independently reviewed cases.
+Cost per completed screen,"=IF(OR(COUNT(B7,B13)<2,B7<=0,B13<0),"""",B13/B7)",Allocated screening costs divided by completed screens.
+Exceptions and limitations,,Summarize missing results and reviewed failures without identifiable candidate details.
+Decision and next action,,"Record whether to extend the pilot, fix a workflow issue, or stop."

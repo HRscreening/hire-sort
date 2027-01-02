@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import ContentByline from '@/components/layout/ContentByline';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, CheckCircle2, XCircle, Sparkles } from 'lucide-react';
 import {
@@ -810,6 +811,7 @@ const ProductClient = ({ data }: { data: ProductPage }) => {
           </>
         }
       >
+        {data.author && <div className="mb-5"><ContentByline updatedAt={data.updatedAt} author={data.author} /></div>}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={data.hero.primary.href}

@@ -73,7 +73,7 @@ const staticOptional: Entry[] = [
     url: `${SITE_URL}/pricing`,
     title: 'Pricing',
     oneLine: 'HireSort pricing for agentic hiring workflows, hiring credits, and done-for-you hiring.',
-    longSummary: 'HireSort pricing includes a Free plan for one active role, Starter at $49/month, Growth at $149/month, Scale at $399/month, Enterprise custom pricing, and done-for-you hiring with success-fee pricing. Plans include hiring credits that can be used across AI resume screening, AI phone screening, AI first-round interviews, and sourcing or job posting actions.',
+    longSummary: 'See this page for current subscription plans, monthly and annual billing, credit allowances, action rates, and managed recruitment pricing.',
   },
   {
     url: `${SITE_URL}/about`,

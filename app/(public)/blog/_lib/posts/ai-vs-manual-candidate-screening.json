@@ -1,0 +1,85 @@
+{
+  "slug": "ai-vs-manual-candidate-screening",
+  "title": "When should you use AI-assisted screening or recruiter-led screening?",
+  "subtitle": "Use AI-assisted screening for repeatable intake, rubric checks, and preliminary questions when a recruiter can verify the evidence. Use recruiter-led screening for ambiguous answers, exceptions, accommodations, and final shortlisting decisions.",
+  "description": "Use AI-assisted screening for repeatable intake, rubric checks, and preliminary questions when a recruiter can verify the evidence. Use recruiter-led screening for ambiguous answers, exceptions, accommodations, and final shortlisting decisions.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "Candidate screening",
+  "tags": [
+    "Candidate screening"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do the two types of screening differ?"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI can apply a configured workflow at scale. A recruiter can probe unusual evidence, clarify what the candidate meant, and record how a decision was made. Both workflows benefit from a defined rubric."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Task",
+        "AI-assisted workflow",
+        "Recruiter-led workflow"
+      ],
+      "rows": [
+        [
+          "Resume triage",
+          "Pull potential evidence against role criteria",
+          "Check original resumes and resolve ambiguous matches"
+        ],
+        [
+          "Phone screen",
+          "Ask predefined questions and capture answers",
+          "Probe unusual experience and clear up misunderstandings"
+        ],
+        [
+          "Decision",
+          "Provide evidence for review",
+          "Decide who advances and document why"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What does a useful division of work look like?"
+    },
+    {
+      "type": "paragraph",
+      "text": "For a support role, let the tool flag queue ownership in resumes and collect a structured call answer. Have a recruiter review borderline cases and ask about comparable experience when a candidate uses different terminology."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "OPM structured interview guidance",
+          "href": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/"
+        },
+        {
+          "label": "NIST AI Risk Management Framework",
+          "href": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "label": "AI phone screening guide",
+          "href": "/resources/hiring-guides/how-ai-phone-screening-works"
+        },
+        {
+          "label": "How to measure AI screening accuracy",
+          "href": "/blog/how-accurate-is-ai-candidate-screening"
+        }
+      ]
+    }
+  ]
+}

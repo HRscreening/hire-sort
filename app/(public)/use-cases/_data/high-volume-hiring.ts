@@ -6,7 +6,8 @@ export const highVolumeHiring: ProductPage = {
   product: 'High-Volume Hiring',
   heroIcon: 'layers',
   publishedAt: '2026-05-08',
-  updatedAt: '2026-05-08',
+  updatedAt: '2026-12-31',
+  author: 'HireSort Team',
 
   meta: {
     title: 'High-Volume Hiring Software for Faster Resume Screening | HireSort',
@@ -26,10 +27,10 @@ export const highVolumeHiring: ProductPage = {
 
   hero: {
     eyebrow: 'High-volume hiring',
-    titlePrefix: 'High-volume hiring software for ',
-    titleAccent: 'faster shortlists.',
+    titlePrefix: 'How does HireSort support ',
+    titleAccent: 'high-volume hiring?',
     lead: [
-      'When one role attracts hundreds of applications, HireSort helps your team move from resume overload to structured, ranked candidate shortlists.',
+      'HireSort screens batches of resumes against one role rubric, shows evidence behind rankings, and helps recruiters review candidates before moving them to phone screening or a shortlist.',
     ],
     primary: { label: 'Screen resumes faster', href: 'https://app.hiresort.ai/login' },
     secondary: { label: 'See the workflow', href: '#how-it-works' },
@@ -67,6 +68,17 @@ export const highVolumeHiring: ProductPage = {
         { n: '06', title: 'Open candidate detail pages', body: 'Drill into evidence, score breakdowns, and current stage for deeper review.' },
         { n: '07', title: 'Move profiles forward', body: 'Move strong matches into Shortlist or Interview stages.' },
         { n: '08', title: 'Save records for future roles', body: 'Every candidate stays searchable in the central repository.' },
+      ],
+    },
+    {
+      type: 'paragraph',
+      eyebrow: 'Worked example',
+      title: 'How do you screen 300 applications and build a recruiter-reviewed shortlist?',
+      body: [
+        'Screen the full batch against one role-specific rubric, have a recruiter check the ranking and sample lower-ranked results, then use phone screens to resolve gaps before the recruiter selects the shortlist.',
+        'Suppose one support role draws 300 applications. First, screen all 300 resumes against the same role rubric. A recruiter reviews the ranking and samples lower-ranked results for missed qualifications, then selects 60 candidates for phone screening.',
+        'If 45 of the 60 candidates complete the screen, review those 45 call summaries against the same role criteria and follow up separately with the 15 who did not complete it. In this example, the recruiter selects 15 candidates from the completed screens and hands the hiring manager a shortlist with resume evidence, call notes, and open questions.',
+        'In this example, the rubric separates experience handling a shared support queue from experience with a specific ticketing tool. The resume documents queue ownership but gives no tool name. The reviewer records evidence for the first criterion and asks about the tool on the call. The funnel counts are hypothetical and illustrate how to measure each stage.',
       ],
     },
     {
@@ -157,6 +169,9 @@ export const highVolumeHiring: ProductPage = {
   ],
 
   internalLinks: [
+    { href: '/blog/how-to-screen-1000-applicants', label: 'How to screen 1,000 applicants' },
+    { href: '/free-tools/recruitment-cost-calculator', label: 'Calculate cost per completed screen and hire' },
+    { href: '/resources/hiring-guides/how-ai-phone-screening-works', label: 'AI phone screening cost and workflow guide' },
     { href: '/use-cases/recruitment-agencies', label: 'For Recruitment Agencies' },
     { href: '/use-cases/recruiters', label: 'For Recruiters' },
     { href: '/product/recruitment-software', label: 'Recruitment Software' },

@@ -5,6 +5,7 @@ import { recruitmentSoftware } from '../_data/recruitment-software';
 import { resumeManagement } from '../_data/resume-management';
 import { resumeParser } from '../_data/resume-parser';
 import { candidatePipeline } from '../_data/candidate-pipeline';
+import { aiResumeScreening } from '../_data/ai-resume-screening';
 import {
   agenticHiringPlatform,
   agenticSourcing,
@@ -23,6 +24,7 @@ const BASE_PAGES: Record<string, ProductPage> = {
   [agenticSourcing.slug]: agenticSourcing,
   [automatedScreeningAndInterviews.slug]: automatedScreeningAndInterviews,
   [aiPhoneScreening.slug]: aiPhoneScreening,
+  [aiResumeScreening.slug]: aiResumeScreening,
   [aiFirstRoundInterview.slug]: aiFirstRoundInterview,
   [applicantTrackingSystem.slug]: applicantTrackingSystem,
   [recruitmentSoftware.slug]: recruitmentSoftware,

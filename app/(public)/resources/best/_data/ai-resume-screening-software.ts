@@ -5,7 +5,8 @@ export const aiResumeScreeningSoftware: BestPage = {
   slug: 'ai-resume-screening-software',
   category: 'AI resume screening software',
   publishedAt: '2026-05-10',
-  updatedAt: '2026-05-17',
+  updatedAt: '2026-12-31',
+  authors: [{ name: 'HireSort Team', role: 'Product & Research', bio: 'The team that maintains HireSort’s hiring software guides.' }],
 
   meta: {
     title: 'Best AI Resume Screening Software in 2026 | HireSort',
@@ -25,11 +26,10 @@ export const aiResumeScreeningSoftware: BestPage = {
 
   hero: {
     eyebrow: 'Best AI resume screening software',
-    titlePrefix: 'Best AI resume screening software for ',
-    titleAccent: 'faster shortlists.',
+    titlePrefix: 'Which AI resume screening tools ',
+    titleAccent: 'should recruiters compare?',
     lead: [
-      'AI resume screening software helps recruiters move faster through the first stage of hiring. But not all AI screening tools are the same. Some focus on talent intelligence, some on assessments, some on end-to-end hiring platforms, and some on lightweight resume review.',
-      'The right choice depends on whether you need a dedicated resume screening workflow, a full ATS, skills assessments, high-volume automation, or enterprise talent intelligence.',
+      'Compare HireSort for bulk screening against a role rubric, Workable if screening needs to sit inside a broader recruiting platform, and Greenhouse if your team needs resume matching within a structured hiring workflow.',
     ],
     primaryCta: { label: 'Try screening resumes with AI', href: 'https://app.hiresort.ai/login' },
   },
@@ -146,6 +146,8 @@ export const aiResumeScreeningSoftware: BestPage = {
   ],
 
   internalLinks: [
+    { href: '/blog/how-accurate-is-ai-candidate-screening', label: 'How to measure AI screening accuracy' },
+    { href: '/blog/how-to-audit-ai-hiring-bias', label: 'How to prepare for an AI hiring bias audit' },
     { href: '/free-tools/resume-screening', label: 'Free Resume Screening Tool' },
     { href: '/product/applicant-tracking-system', label: 'AI Applicant Tracking System' },
     { href: '/product/resume-management', label: 'Resume Management Software' },

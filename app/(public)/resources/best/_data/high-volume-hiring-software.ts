@@ -5,7 +5,8 @@ export const highVolumeHiringSoftware: BestPage = {
   slug: 'high-volume-hiring-software',
   category: 'High-volume hiring software',
   publishedAt: '2026-05-10',
-  updatedAt: '2026-05-17',
+  updatedAt: '2026-12-31',
+  authors: [{ name: 'HireSort Team', role: 'Product & Research', bio: 'The team that maintains HireSort’s hiring software guides.' }],
 
   meta: {
     title: 'Best High-Volume Hiring Software in 2026 | HireSort',
@@ -25,11 +26,10 @@ export const highVolumeHiringSoftware: BestPage = {
 
   hero: {
     eyebrow: 'Best high-volume hiring software',
-    titlePrefix: 'High-volume hiring software for ',
-    titleAccent: 'faster, more consistent hiring.',
+    titlePrefix: 'Which high-volume hiring software ',
+    titleAccent: 'fits your recruiting workflow?',
     lead: [
-      'High-volume hiring is not simply normal hiring with more resumes. It creates a different operational problem: too many applicants, too little review time, repetitive screening, fast candidate drop-off, and pressure to keep the pipeline moving.',
-      'The best high-volume hiring software depends on the type of volume. A frontline hourly employer may need mobile apply flows, text messaging, scheduling automation, and location-level analytics. A startup or agency receiving hundreds of professional resumes may need bulk resume screening, ranked shortlists, and reusable candidate records.',
+      'For hundreds of resumes on one role, compare bulk screening and evidence-backed shortlists. For hourly hiring across locations, compare mobile applications, candidate messaging, shift availability, and scheduling.',
     ],
     primaryCta: { label: 'Screen high-volume resume piles faster', href: 'https://app.hiresort.ai/login' },
   },
@@ -45,11 +45,15 @@ export const highVolumeHiringSoftware: BestPage = {
       'Scheduling or communication automation where needed',
       'Reporting on bottlenecks, drop-offs, and conversion',
       'Human oversight for final screening decisions',
+      'Separate counts for attempted calls, completed screens, and recruiter-approved shortlists',
+      'Resume evidence and call notes that transfer with the shortlist',
+      'A clear basis for charging retries, incomplete screens, and other usage',
     ],
   },
 
   toolsTable: {
-    heading: 'Best high-volume hiring software options',
+    heading: 'What software should you compare when one role gets hundreds of resumes?',
+    intro: 'Compare HireSort for dedicated bulk resume screening, Workable for screening inside a broader recruiting platform, and Greenhouse if your team also needs structured interviews and shared scorecards.',
     rows: [
       { tool: 'HireSort', href: '/product/recruitment-software', bestFit: 'Resume-heavy roles where recruiters need to screen hundreds of CVs quickly', whyItMayWork: 'Bulk resume upload, JD-based rubrics, AI ranking, explainable scorecards, and candidate repository', watchOut: 'Not built for text-to-apply, shift scheduling, or hourly worker onboarding' },
       { tool: 'Fountain', href: 'https://www.fountain.com/posts/recruiting-tools', bestFit: 'Frontline, hourly, seasonal, and location-heavy hiring', whyItMayWork: 'Mobile-first applications, automated engagement, screening, scheduling, analytics, and workflows built for scale', watchOut: 'Less relevant if your core problem is professional resume evaluation rather than frontline hiring throughput' },
@@ -63,7 +67,8 @@ export const highVolumeHiringSoftware: BestPage = {
   },
 
   framework: {
-    heading: 'Best choice depends on the type of volume',
+    heading: 'How do you compare software for resume-heavy roles and hourly frontline hiring?',
+    intro: 'For an office role, test how the tool turns resumes into a shortlist a recruiter can explain. For a frontline role, test whether candidates can apply, confirm availability, and book the next step from a phone.',
     columns: ['Hiring scenario', 'Most important capability', 'Likely software fit'],
     rows: [
       ['Hundreds of resumes for one professional role', 'Bulk resume screening and ranked shortlist', 'HireSort'],
@@ -75,10 +80,10 @@ export const highVolumeHiringSoftware: BestPage = {
   },
 
   positioning: {
-    eyebrow: 'Where HireSort fits',
-    title: 'High-volume resume screening, not high-volume hourly hiring automation',
+    title: 'Which tools combine bulk resume screening, phone screens, and a shortlist recruiters can review?',
     body: [
-      'HireSort is best for high-volume resume screening, not high-volume hourly hiring automation. If your team receives hundreds of resumes and needs to find the strongest candidates quickly, HireSort helps turn resume volume into structured, explainable shortlists.',
+      'Compare HireSort for a workflow that starts with bulk resume screening and carries resume evidence and phone-screen notes into a recruiter-reviewed shortlist. Also evaluate HeyMilo for workflows that chain resume screening with phone interviews and send results back to an ATS.',
+      'In both demos, ask to see one candidate record from upload to shortlist. Check whether a reviewer can trace the recommendation back to the resume, see what the candidate said on the call, and record why they advanced the candidate.',
     ],
   },
 
@@ -145,7 +150,9 @@ export const highVolumeHiringSoftware: BestPage = {
   ],
 
   internalLinks: [
-    { href: '/use-cases/high-volume-hiring', label: 'High-Volume Hiring use case' },
+    { href: '/blog/how-to-screen-1000-applicants', label: 'Plan a 1,000-application screening workflow' },
+    { href: '/use-cases/high-volume-hiring', label: 'Worked example from 300 applications to a shortlist' },
+    { href: '/resources/hiring-guides/how-ai-phone-screening-works', label: 'Worked example of AI phone screening costs' },
     { href: '/use-cases/recruitment-agencies', label: 'Recruitment Agencies' },
     { href: '/product/applicant-tracking-system', label: 'AI Applicant Tracking System' },
     { href: '/product/recruitment-software', label: 'AI Recruitment Software' },
@@ -161,6 +168,11 @@ export const highVolumeHiringSoftware: BestPage = {
   ],
 
   externalReferences: [
+    {
+      href: 'https://www.heymilo.ai/product-feature/agentic-recruiting',
+      label: 'HeyMilo recruiting workflows',
+      description: 'Describes how resume screening, voice interviews, and ATS write-back fit into a single workflow.',
+    },
     {
       href: 'https://www.fountain.com/posts/recruiting-tools',
       label: 'Fountain frontline recruiting tools guide',

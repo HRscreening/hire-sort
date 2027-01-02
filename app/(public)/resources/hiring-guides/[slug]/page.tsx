@@ -71,7 +71,7 @@ export default async function HiringGuideRoute({ params }: { params: Params }) {
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: data.faqs.map((faq) => ({
+    mainEntity: (data.buyerExample?.questions ?? data.faqs).map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: { '@type': 'Answer', text: faq.answer.join(' ') },
@@ -90,7 +90,7 @@ export default async function HiringGuideRoute({ params }: { params: Params }) {
     dateModified: data.updatedAt,
     primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl },
     isPartOf: { '@type': 'WebSite', name: 'HireSort', url: SITE_URL },
-    about: [
+    about: data.buyerExample ? { '@type': 'Thing', name: data.role } : [
       { '@type': 'Thing', name: `${data.role} hiring guide` },
       { '@type': 'Thing', name: `${data.role} screening checklist` },
       { '@type': 'Thing', name: `${data.role} interview questions` },
@@ -120,7 +120,7 @@ export default async function HiringGuideRoute({ params }: { params: Params }) {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }}
       />
-      <div className="xl:pl-[240px]">
+      <div className={data.buyerExample ? undefined : 'xl:pl-[240px]'}>
         <Breadcrumb crumbs={crumbTrail} />
       </div>
       <HiringGuideClient data={data} />

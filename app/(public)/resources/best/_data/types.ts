@@ -16,6 +16,7 @@ export type ToolRow = {
 
 export type FrameworkTable = {
   heading: string;
+  intro?: string;
   columns: [string, string, string] | [string, string];
   rows: Array<[string, string, string] | [string, string]>;
 };
@@ -237,6 +238,7 @@ export type BestPage = {
 
   toolsTable: {
     heading: string;
+    intro?: string;
     rows: ToolRow[];
   };
 

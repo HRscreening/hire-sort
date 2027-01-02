@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
 import { trackCTAClick, trackEvent } from '@/lib/google_analytics_tracker';
 import type { PlanSpec, PlanType } from '../PlanSpec.type';
@@ -109,10 +110,21 @@ const Pricing = ({ isLoggedIn, plan: currentPlan = "FREE", plans = [] }: Pricing
         <p className="text-base leading-[1.6] text-charcoal-lt">
           Start with one free role. Upgrade when you need more roles, sourcing, AI phone screens, and first-round interviews.
         </p>
+        <p className="mt-3 text-sm">
+          <Link href="/resources/hiring-guides/how-ai-phone-screening-works" className="text-copper-dark underline">
+            See a worked AI phone screening cost example
+          </Link>
+        </p>
       </motion.div>
 
+      {plans.length === 0 && (
+        <p className="mx-auto mt-8 max-w-lg text-center text-sm text-charcoal-lt">
+          Subscription prices are temporarily unavailable. Please check back shortly.
+        </p>
+      )}
+
       {/* Toggle */}
-      <motion.div
+      {orderedPlans.length > 0 && <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -150,10 +162,10 @@ const Pricing = ({ isLoggedIn, plan: currentPlan = "FREE", plans = [] }: Pricing
         >
           Save 20%
         </motion.span>
-      </motion.div>
+      </motion.div>}
 
       {/* Cards */}
-      <motion.div
+      {orderedPlans.length > 0 && <motion.div
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
@@ -173,8 +185,8 @@ const Pricing = ({ isLoggedIn, plan: currentPlan = "FREE", plans = [] }: Pricing
             onSelect={selectPlan(planItem.display_name)}
           />
         ))}
-      </motion.div>
-        
+      </motion.div>}
+
       {enterprisePlan && (
         <EnterprisePlanCard
           displayName={enterprisePlan.display_name}

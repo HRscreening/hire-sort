@@ -290,6 +290,7 @@ const Block = ({ block, slug }: { block: BlogBlock; slug: string }) => {
             <li key={link.href}>
               <Link
                 href={link.href}
+                download={link.download}
                 className="group block h-full rounded-lg border border-line-soft bg-ivory-light px-4 py-3 no-underline transition-colors hover:border-accent hover:bg-white"
               >
                 <span className="text-[14px] font-bold text-accent group-hover:underline">
@@ -358,7 +359,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
   const allPosts = await getAllPosts();
   const related = getRelatedPosts(post, allPosts, 3);
-  const externalLinks = getRelatedExternalLinks(post, 3);
+  const externalLinks = post.showProductLinks ? getRelatedExternalLinks(post, 3) : [];
 
   const crumbTrail = [
     { name: 'Blog', path: '/blog' },
@@ -396,7 +397,8 @@ export default async function BlogPostPage({ params }: { params: Params }) {
             </span>
             <span className="inline-flex items-center gap-1">
               <Calendar size={12} strokeWidth={2.4} />
-              {formatDate(post.publishedAt)}
+              {post.updatedAt ? 'Updated ' : ''}
+              <time dateTime={post.updatedAt ?? post.publishedAt}>{formatDate(post.updatedAt ?? post.publishedAt)}</time>
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock size={12} strokeWidth={2.4} />

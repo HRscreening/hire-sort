@@ -1,0 +1,98 @@
+{
+  "slug": "hirevue-alternatives",
+  "title": "Which HireVue alternatives match your hiring workflow?",
+  "subtitle": "Compare Spark Hire for recorded video interviews, Harver for pre-employment assessments, and HeyMilo if structured phone screens are the main need. Start with the HireVue workflow you need to replace before moving candidates to a different format.",
+  "description": "Compare Spark Hire for recorded video interviews, Harver for pre-employment assessments, and HeyMilo if structured phone screens are the main need. Start with the HireVue workflow you need to replace before moving candidates to a different format.",
+  "author": {
+    "name": "HireSort Team",
+    "role": "Product & Research"
+  },
+  "publishedAt": "2026-12-31",
+  "updatedAt": "2026-12-31",
+  "readingTime": "3 min read",
+  "showProductLinks": false,
+  "category": "Recruiting software comparisons",
+  "tags": [
+    "Recruiting software comparisons"
+  ],
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How do these alternatives compare with HireVue?"
+    },
+    {
+      "type": "paragraph",
+      "text": "HireVue offers video interviews and assessments. A replacement for on-demand video may have different assessment or reporting capabilities, so verify each required step separately."
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Tool",
+        "Published use case",
+        "What to validate"
+      ],
+      "rows": [
+        [
+          "HireVue",
+          "Live or on-demand video and pre-employment assessments",
+          "Which assessments and formats your current plan includes"
+        ],
+        [
+          "Spark Hire",
+          "Candidate-recorded video responses",
+          "How reviewers share notes and handle resubmissions"
+        ],
+        [
+          "Harver",
+          "Pre-employment assessment workflows",
+          "Which job-related measure replaces your current assessment"
+        ],
+        [
+          "HeyMilo",
+          "Phone and browser voice interviews",
+          "Whether audio screening captures the evidence you need"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What should you check before replacing a video interview with a phone screen?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Check that the role can be assessed through the new format and that recruiters can use the same job-related criteria. For example, a phone screen can capture a support candidate’s escalation example, while a work sample can show how they write a customer response."
+    },
+    {
+      "type": "linkList",
+      "title": "Sources and related guides",
+      "links": [
+        {
+          "label": "HireVue video interviewing",
+          "href": "https://www.hirevue.com/solutions/video-interviewing"
+        },
+        {
+          "label": "HireVue assessments",
+          "href": "https://www.hirevue.com/solutions/assessments"
+        },
+        {
+          "label": "Spark Hire video interviewing",
+          "href": "https://www.sparkhire.com/video-interviews/"
+        },
+        {
+          "label": "Harver assessment documentation",
+          "href": "https://harver.com/solutions/use-case/assessment-solution-software/"
+        },
+        {
+          "label": "HeyMilo phone interviewing",
+          "href": "https://www.heymilo.ai/product-feature/ai-phone-interview"
+        },
+        {
+          "label": "Deciding between AI-assisted and manual screening",
+          "href": "/blog/ai-vs-manual-candidate-screening"
+        }
+      ]
+    }
+  ]
+}
